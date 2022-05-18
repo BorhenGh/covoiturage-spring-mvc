@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+					xmlns:tx="http://www.springframework.org/schema/tx"
+				
+				xmlns:context="http://www.springframework.org/schema/context"
+	
+	xsi:schemaLocation="http://www.springframework.org/schema/beans 
+	http://www.springframework.org/schema/beans/spring-beans.xsd
+	http://www.springframework.org/schema/context 
+		http://www.springframework.org/schema/context/spring-context-3.1.xsd
+		http://www.springframework.org/schema/tx 
+		http://www.springframework.org/schema/tx/spring-tx-3.2.xsd"
+	>
+	
+	
+	<!-- Injection de dependance-->
+		
+		<bean id="avisdao" class="com.projet.pfe.DAO.AvisDAOImpl"/>
+	
+		<bean id="avisMetier" class="com.projet.pfe.metier.AvismetierImpl" >
+		<property name="avisdao" ref="avisdao"></property>
+	</bean>
+	<bean id="adminDAO" class="com.projet.pfe.DAO.AdministrateurDAOImpl"/>
+	
+		<bean id="adminMetier" class="com.projet.pfe.metier.AdministrateurmetierImpl" >
+		<property name="adminDAO" ref="adminDAO"></property>
+	</bean>
+		
+		
+		
+		
+		<bean id="conDAO" class  = "com.projet.pfe.DAO.ConducteurDAOImpl"/>
+		<bean id="conmetier" class = "com.projet.pfe.metier.ConducteurmetierImpl">
+		<property name="conDAO" ref="conDAO"></property>
+		</bean>
+		
+		
+		
+		<bean id="mssDAO" class="com.projet.pfe.DAO.MessageDAOImpl"/>
+	
+		<bean id="mesmetier" class="com.projet.pfe.metier.MessagemetierImpl" >
+		<property name="mssDAO" ref="mssDAO"></property>
+	</bean>
+	
+	
+	
+	<bean id="reDAO" class="com.projet.pfe.DAO.ReservationDAOImpl"/>
+	<bean id="remetier" class="com.projet.pfe.metier.ReservationmetierImpl" >
+		<property name="reDAO" ref="reDAO"></property>
+	</bean>
+	<bean id="teDAO" class="com.projet.pfe.DAO.TrajetDAOImpl"/>
+	
+		<bean id="trmetier" class="com.projet.pfe.metier.TrajetmetierImpl" >
+		<property name="teDAO" ref="teDAO"></property>
+	</bean>
+	<bean id="voDAO" class="com.projet.pfe.DAO.VoitureDAOImpl"/>
+	
+		<bean id="vometier" class="com.projet.pfe.metier.VoituremetierImpl" >
+		<property name="voDAO" ref="voDAO"></property>
+	</bean>
+	<bean id="vouDAO" class="com.projet.pfe.DAO.VoyageurDAOImpl"/>
+	
+		<bean id="voimetier" class="com.projet.pfe.metier.VoyageurmetierImpl" >
+		<property name="vouDAO" ref="vouDAO"></property>
+	</bean>
+	
+	
+	
+		
+	<!-- Root Context: defines shared resources visible to all other web components -->
+		<bean id="datasource" class="org.springframework.jdbc.datasource.DriverManagerDataSource">
+		<property name="driverClassName" value="com.mysql.jdbc.Driver"></property>
+		<property name="url" value="jdbc:mysql://localhost:3306/Covoiturage"></property>
+		<property name="username" value="root"></property>
+		<property name="password" value=""></property>
+	</bean>
+	
+	
+	
+	<bean id="persistenceUnitManager" class="org.springframework.orm.jpa.persistenceunit.DefaultPersistenceUnitManager">
+		<property name="persistenceXmlLocations">
+			<list>
+				<value>classpath*:META-INF/persistence.xml</value>
+			</list>
+		</property>
+				<property name="defaultDataSource" ref="datasource"></property>
+	</bean>
+		
+	
+	
+	<bean id="entityManagerFactory" class="org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean">
+		<property name="persistenceUnitManager" ref="persistenceUnitManager"></property>
+		<property name="persistenceUnitName" value="DB"></property>
+	</bean>
+	
+	
+	<bean id="transactionManager" class="org.springframework.orm.jpa.JpaTransactionManager">
+		<property name="entityManagerFactory" ref="entityManagerFactory"></property>
+	</bean>
+			<tx:annotation-driven/>
+	
+	<context:annotation-config></context:annotation-config>
+		
+		
+		
+</beans>
+
