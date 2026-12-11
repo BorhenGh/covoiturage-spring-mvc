@@ -17,8 +17,26 @@
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
 }
 .badge-demo strong { color: #f5b041; font-weight: 600; }
-.badge-demo a { color: #fff; text-decoration: underline; margin-left: 6px; }
+.badge-demo a { color: #fff; text-decoration: underline; margin-left: 8px; }
 .badge-demo a:hover, .badge-demo a:focus { color: #f5b041; }
+.badge-demo a .fa { margin-right: 2px; }
+/* téléphone : petite pastille « Démo » + icône en bas à droite, pour ne pas
+   cacher les boutons de la page ; le texte complet reste lu par les lecteurs d'écran */
+@media (max-width: 767px) {
+    .badge-demo { left: auto; right: 10px; padding: 3px 10px; border-radius: 12px; }
+    .badge-demo a { display: inline-block; margin: -4px -8px -4px 4px; padding: 4px 8px; text-decoration: none; }
+    .badge-demo a .fa { margin-right: 0; }
+    .badge-demo-detail {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        border: 0;
+    }
+}
 body { padding-bottom: 44px; }
 footer { padding-bottom: 50px; }
 body.page-accueil { padding-bottom: 0; }
