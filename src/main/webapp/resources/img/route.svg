@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 500" width="1600" height="500" preserveAspectRatio="xMidYMax slice">
+  <title>Route entre deux collines</title>
+  <!-- Illustration dessinée pour le projet (remplace l'image d'en-tête de la page d'accueil) -->
+  <defs>
+    <linearGradient id="ciel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1f3a4f"/>
+      <stop offset="1" stop-color="#16a085"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="500" fill="url(#ciel)"/>
+  <circle cx="1280" cy="160" r="70" fill="#f5b041" opacity=".9"/>
+  <circle cx="1280" cy="160" r="105" fill="#f5b041" opacity=".12"/>
+  <path d="M0 330C180 265 380 300 590 268S1010 228 1210 282S1480 262 1600 290V500H0z" fill="#138d75"/>
+  <g fill="#0e6655">
+    <circle cx="210" cy="300" r="16"/><rect x="207" y="306" width="6" height="22"/>
+    <circle cx="300" cy="290" r="12"/><rect x="297" y="296" width="6" height="18"/>
+    <circle cx="1390" cy="288" r="15"/><rect x="1387" y="294" width="6" height="20"/>
+  </g>
+  <path d="M0 405C250 345 500 385 800 352S1300 330 1600 372V500H0z" fill="#117a65"/>
+  <path d="M560 500C650 420 820 360 862 300h22c-4 62 74 130 156 200z" fill="#2c3e50"/>
+  <path d="M800 500C818 420 858 356 873 302" fill="none" stroke="#ecf0f1" stroke-width="6" stroke-dasharray="30 24" opacity=".85"/>
+  <g transform="translate(905 418)">
+    <path d="M0 26v-9c0-3 2-5 5-5.4l7-1.2 7-8.2C20.4.8 22.3 0 24.4 0h11.2c2.1 0 4.1 1 5.4 2.6l6.6 8 5.4 1.1c2.5.5 4.2 2.6 4.2 5.1V26z" fill="#f5b041"/>
+    <circle cx="13" cy="27" r="6.5" fill="#1f2d3a"/>
+    <circle cx="45" cy="27" r="6.5" fill="#1f2d3a"/>
+  </g>
+</svg>
