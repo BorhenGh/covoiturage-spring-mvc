@@ -1056,7 +1056,11 @@
                 (!date || t.dateDepart === date);
         }), 'dateDepart', false);
         var dejaReserves = {};
-        $.each(mesReservations(), function (i, r) { dejaReserves[r.trajet] = true; });
+        $.each(mesReservations(), function (i, r) {
+            if (r.etat !== 'refusee') { // après un refus, le voyageur peut refaire une demande
+                dejaReserves[r.trajet] = true;
+            }
+        });
 
         var h = '<p class="page-sous-titre">Bonjour ' + e(moi.prenom) + ', où allez-vous ?</p>' +
             '<div class="panel panel-default panel-recherche"><div class="panel-body">' +
@@ -1277,7 +1281,7 @@
 
         reserver: function (v) {
             var t = trajet(v.id), erreur = null;
-            var deja = filtrer(mesReservations(), function (r) { return t && r.trajet === t.id; }).length > 0;
+            var deja = filtrer(mesReservations(), function (r) { return t && r.trajet === t.id && r.etat !== 'refusee'; }).length > 0;
             if (!t || t.etat !== 'accepter') {
                 erreur = 'Ce trajet n\'est plus disponible.';
             } else if (t.places <= 0) {
@@ -1290,6 +1294,8 @@
                 aller('AccueilV.html');
                 return;
             }
+            // la nouvelle demande remplace une ancienne demande refusée sur le même trajet
+            retirer(D.reservations, function (r) { return r.voyageur === moi.id && r.trajet === t.id && r.etat === 'refusee'; });
             t.places -= 1;
             D.reservations.push({
                 id: D.suivant.reservation++, trajet: t.id, voyageur: moi.id, date: new Date().getTime(),

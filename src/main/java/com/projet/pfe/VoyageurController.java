@@ -2,6 +2,7 @@ package com.projet.pfe;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -91,10 +92,13 @@ public class VoyageurController {
 			}
 		}
 		List<Trajet> listT = trmetier.rechercherTrajets(depart, arrivee, jour);
-		// trajets déjà réservés par ce voyageur (pour ne pas proposer « Réserver » deux fois)
+		// trajets déjà réservés par ce voyageur (pour ne pas proposer « Réserver » deux fois) ;
+		// après un refus, le voyageur peut refaire une demande
 		Map<Integer, Boolean> dejaReserves = new HashMap<Integer, Boolean>();
 		for (Reservation r : remetier.getAllReservationByVoyageur(v.getId())) {
-			dejaReserves.put(r.getTrajet().getId(), Boolean.TRUE);
+			if (!"refusee".equals(r.getEtat())) {
+				dejaReserves.put(r.getTrajet().getId(), Boolean.TRUE);
+			}
 		}
 		model.addAttribute("listT", listT);
 		model.addAttribute("dejaReserves", dejaReserves);
@@ -115,13 +119,19 @@ public class VoyageurController {
 		}
 		Trajet t = trmetier.getTrajetById(id);
 		String erreur = null;
+		List<Integer> refusees = new ArrayList<Integer>();
 		if (t == null || !"accepter".equals(t.getEtat())) {
 			erreur = "Ce trajet n'est plus disponible.";
 		} else if (t.getNb_places() <= 0) {
 			erreur = "Il n'y a plus de place libre sur ce trajet.";
 		} else {
 			for (Reservation r : remetier.getAllReservationByVoyageur(v.getId())) {
-				if (r.getTrajet().getId() == id) {
+				if (r.getTrajet().getId() != id) {
+					continue;
+				}
+				if ("refusee".equals(r.getEtat())) {
+					refusees.add(r.getId());
+				} else {
 					erreur = "Vous avez déjà réservé une place sur ce trajet.";
 				}
 			}
@@ -129,6 +139,10 @@ public class VoyageurController {
 		if (erreur != null) {
 			flash.addFlashAttribute("erreur", erreur);
 			return "redirect:/AccueilV.html";
+		}
+		// la nouvelle demande remplace une ancienne demande refusée sur le même trajet
+		for (Integer ancienne : refusees) {
+			remetier.annulerReservation(ancienne);
 		}
 		Reservation r = new Reservation(new Date(), Formulaires.nettoyer(message));
 		r.setTrajet(t);
