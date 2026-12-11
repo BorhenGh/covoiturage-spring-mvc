@@ -1502,7 +1502,7 @@
             $(document.body).addClass(def.classe);
         }
         $(document.body).append(
-            '<div class="badge-demo" role="note">Démo<span class="badge-demo-detail"> · projet 2017 · données fictives</span>' +
+            '<div class="badge-demo" role="note">Démo<span class="badge-demo-detail"> · projet</span> 2017<span class="badge-demo-detail"> · données fictives</span>' +
             '<a href="#" data-action="reinitialiser" title="Réinitialiser la démo" data-confirm="Réinitialiser la démo ? Les comptes, trajets et réservations reviennent à leur état de départ et vous serez déconnecté." data-confirm-bouton="Réinitialiser" data-confirm-classe="btn-primary">' +
             '<i class="fa fa-refresh"></i><span class="badge-demo-detail"> Réinitialiser la démo</span></a>' +
             '</div>');
