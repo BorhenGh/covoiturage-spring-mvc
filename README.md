@@ -25,6 +25,7 @@ La démo en ligne n'exécute pas le code Java. C'est une réécriture statique d
   - Rechercher un trajet par ville de départ, ville d'arrivée et date. Seuls les trajets validés, à venir, avec des places libres et d'un conducteur actif sont proposés.
   - Réserver une place : la place est retenue et la demande part au conducteur.
   - Suivre ses réservations et les annuler. La place est alors rendue.
+  - Après un refus du conducteur, refaire une demande sur le même trajet.
 
 Les entités `Voiture`, `Message` et `Avis` existent dans le modèle mais n'ont pas d'écran. La page de messagerie, qui n'était qu'une maquette du gabarit, a été retirée.
 
@@ -78,6 +79,7 @@ Tous les autres comptes du fichier utilisent aussi `demo123`. Quelques-uns sont 
 - **Build**
   - Java 1.6 passe en 1.8, car un JDK actuel ne compile plus en 1.6.
   - Spring 3.1.1 passe en 3.2.18 : Spring 3.1 ne sait pas lire les classes Java 8 au démarrage. La version 3.2 gère aussi `@DateTimeFormat` sur `java.util.Date` sans Joda-Time.
+  - `spring-tx`, déclaré à part en 3.2.2, suit maintenant la même version 3.2.18 que le reste de Spring. Une déclaration en double de `spring-webmvc` a été retirée.
   - Aucune autre version n'a changé et aucun framework n'a été ajouté.
   - Trois classes vides et inutilisées (`Autowired`, `Controller`, `ITrajet`) ont été supprimées.
 - **Modèle et données**
@@ -97,11 +99,12 @@ Tous les autres comptes du fichier utilisent aussi `demo123`. Quelques-uns sont 
   - Formulaires avec libellés, champs obligatoires et messages d'erreur.
   - Tableaux en français avec état vide.
   - Confirmation avant chaque suppression.
+  - Tableaux lisibles sur tablette et téléphone : colonnes secondaires masquées sur petit écran, boutons d'action réduits à leur icône, menu d'administration replié sous 992 px.
   - Contenu de démonstration des gabarits retiré.
 - **Visuels**
   - Logo et illustration de l'accueil dessinés en SVG pour le projet.
   - Avatars à initiales à la place des photos.
-  - Les images d'origine des gabarits ont été retirées du dépôt.
+  - Les images d'origine des gabarits (photos et logos) ont été retirées du dépôt.
 - **Aucune requête externe** : la police Google et l'image `placehold.it` des gabarits ont été retirées.
 - **Jeu de données fictif** : `src/main/resources/data.sql`.
 
@@ -110,8 +113,8 @@ Tous les autres comptes du fichier utilisent aussi `demo123`. Quelques-uns sont 
 - Le dossier contient 21 pages HTML. Chacune est construite par `demo/js/demo.js` avec les mêmes gabarits que les vues JSP.
 - Les feuilles de style et scripts du projet sont copiés dans `demo/resources/`.
 - Les données fictives (6 conducteurs, 7 voyageurs, 13 trajets entre villes tunisiennes, 7 réservations) sont gardées dans le `localStorage` du navigateur, sous des clés `covoit-demo:v1:…`.
-- Les dates sont relatives au jour de la visite.
-- Le lien « Réinitialiser la démo » remet les données à leur état de départ.
+- Les dates sont relatives au jour de la visite. Les données sont recréées au bout de 2 jours pour que les trajets restent à venir : les changements d'un visiteur ne sont pas gardés au-delà.
+- Le lien « Réinitialiser la démo » du bandeau « Démo · données fictives » remet les données à leur état de départ. Sur téléphone, le bandeau devient une pastille « Démo » avec une icône.
 - Chaque page de connexion liste les comptes de démonstration. N'importe quel mot de passe y est accepté.
 - Pour l'ouvrir en local, servez le dossier avec n'importe quel serveur statique, par exemple `python -m http.server` lancé depuis `demo/`.
 
