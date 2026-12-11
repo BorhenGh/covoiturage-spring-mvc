@@ -19,10 +19,10 @@
    GENERAL STYLES
  ============================================================ */
 
-@import url(http://fonts.googleapis.com/css?family=Roboto); /* FREE GOOGLE FONT */
+/* Covoiturage : police Google retirée (aucune requête vers un autre site) */
 
 body {
-    font-family: 'Roboto', sans-serif;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
     line-height: 30px;
 }
 
