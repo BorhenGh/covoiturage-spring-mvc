@@ -1,5 +1,6 @@
 package com.projet.pfe;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -83,36 +84,38 @@ public class AdministrateurController {
 		List<Conducteur> listC = conmetier.getAllConducteur();
 		List<Voyageur> listV = voimetier.getAllVoyageur();
 		List<Trajet> listT = trmetier.getAllTrajet();
-		int comptesAttente = 0;
+		int conducteursAttente = 0, voyageursAttente = 0;
 		for (Conducteur c : listC) {
 			if ("nouveau".equals(c.getEtat())) {
-				comptesAttente++;
+				conducteursAttente++;
 			}
 		}
 		for (Voyageur v : listV) {
 			if ("nouveau".equals(v.getEtat())) {
-				comptesAttente++;
+				voyageursAttente++;
 			}
 		}
-		int trajetsAttente = 0, trajetsValides = 0, trajetsAnnules = 0;
+		int trajetsValides = 0, trajetsAnnules = 0;
+		List<Trajet> trajetsAValider = new ArrayList<Trajet>();
 		for (Trajet t : listT) {
 			if ("accepter".equals(t.getEtat())) {
 				trajetsValides++;
 			} else if ("annuler".equals(t.getEtat())) {
 				trajetsAnnules++;
 			} else {
-				trajetsAttente++;
+				trajetsAValider.add(t);
 			}
 		}
 		model.addAttribute("nbConducteurs", listC.size());
 		model.addAttribute("nbVoyageurs", listV.size());
 		model.addAttribute("nbTrajets", listT.size());
 		model.addAttribute("nbReservations", remetier.getAllReservation().size());
-		model.addAttribute("nbComptesAttente", comptesAttente);
-		model.addAttribute("nbTrajetsAttente", trajetsAttente);
+		model.addAttribute("nbConducteursAttente", conducteursAttente);
+		model.addAttribute("nbVoyageursAttente", voyageursAttente);
+		model.addAttribute("nbTrajetsAttente", trajetsAValider.size());
 		model.addAttribute("nbTrajetsValides", trajetsValides);
 		model.addAttribute("nbTrajetsAnnules", trajetsAnnules);
-		model.addAttribute("derniersTrajets", listT.size() > 5 ? listT.subList(0, 5) : listT);
+		model.addAttribute("trajetsAValider", trajetsAValider);
 		return "Accueil";
 	}
 
@@ -302,17 +305,22 @@ public class AdministrateurController {
 	}
 
 	@RequestMapping(value = "/validerTr")
-	public String validerTr(@RequestParam("id") int id, HttpSession session, RedirectAttributes flash) {
+	public String validerTr(@RequestParam("id") int id,
+			@RequestParam(value = "retour", required = false) String retour, HttpSession session,
+			RedirectAttributes flash) {
 		return changerEtatTrajet(id, "accepter", "Le trajet « %s » a été validé : il est visible par les voyageurs.",
-				session, flash);
+				retour, session, flash);
 	}
 
 	@RequestMapping(value = "/annulerTr")
-	public String annulerTr(@RequestParam("id") int id, HttpSession session, RedirectAttributes flash) {
-		return changerEtatTrajet(id, "annuler", "Le trajet « %s » a été annulé.", session, flash);
+	public String annulerTr(@RequestParam("id") int id,
+			@RequestParam(value = "retour", required = false) String retour, HttpSession session,
+			RedirectAttributes flash) {
+		return changerEtatTrajet(id, "annuler", "Le trajet « %s » a été annulé.", retour, session, flash);
 	}
 
-	private String changerEtatTrajet(int id, String etat, String message, HttpSession session,
+	/** retour=accueil : l'action a été faite depuis le tableau de bord, on y revient. */
+	private String changerEtatTrajet(int id, String etat, String message, String retour, HttpSession session,
 			RedirectAttributes flash) {
 		if (connecte(session) == null) {
 			return "redirect:/login.html";
@@ -323,7 +331,7 @@ public class AdministrateurController {
 			trmetier.updateTrajet(t);
 			flash.addFlashAttribute("succes", String.format(message, t.getTitre()));
 		}
-		return "redirect:/trajetsPublier.html";
+		return "accueil".equals(retour) ? "redirect:/Accueil.html" : "redirect:/trajetsPublier.html";
 	}
 
 	// ---------- profil administrateur ----------

@@ -76,7 +76,8 @@ em.merge(t);
 	@Override
 	public List<Trajet> rechercherTrajets(String depart, String arrivee, Date date) {
 		StringBuilder sql = new StringBuilder(
-				" Select t From Trajet t WHERE t.etat = 'accepter' AND t.nb_places > 0 AND t.date_depart >= :aujourdhui");
+				" Select t From Trajet t WHERE t.etat = 'accepter' AND t.conducteur.etat = 'valider'"
+						+ " AND t.nb_places > 0 AND t.date_depart >= :aujourdhui");
 		boolean filtreDepart = depart != null && depart.trim().length() > 0;
 		boolean filtreArrivee = arrivee != null && arrivee.trim().length() > 0;
 		if (filtreDepart) {

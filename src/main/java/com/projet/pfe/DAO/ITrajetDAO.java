@@ -13,7 +13,7 @@ public interface ITrajetDAO {
 	public List<Trajet> getAllTrajetByConducteur(int id);
 	public List<Trajet> getAllTrajetByVoyageur(int id);
 	public List<Trajet> getAllTrajet();
-	// trajets validés, à venir et avec des places libres (champs vides = pas de filtre)
+	// trajets validés, de conducteurs actifs, à venir et avec des places libres (champs vides = pas de filtre)
 	public List<Trajet> rechercherTrajets(String depart, String arrivee, Date date);
 
 }
