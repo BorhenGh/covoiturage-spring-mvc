@@ -1,0 +1,33 @@
+/*
+ * Démo statique : seuls ajouts par rapport à resources/css/covoit.css
+ * (bandeau « données fictives », liste des comptes de démonstration).
+ */
+.badge-demo {
+    position: fixed;
+    left: 10px;
+    bottom: 10px;
+    z-index: 1029; /* sous les fenêtres modales Bootstrap (1040) */
+    max-width: calc(100% - 20px);
+    padding: 5px 10px;
+    border-radius: 3px;
+    background-color: rgba(44, 62, 80, 0.92);
+    color: #ecf0f1;
+    font-size: 12px;
+    line-height: 1.5;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+.badge-demo strong { color: #f5b041; font-weight: 600; }
+.badge-demo a { color: #fff; text-decoration: underline; margin-left: 6px; }
+.badge-demo a:hover, .badge-demo a:focus { color: #f5b041; }
+body { padding-bottom: 44px; }
+footer { padding-bottom: 50px; }
+body.page-accueil { padding-bottom: 0; }
+.page-accueil .covoit-footer { padding-bottom: 50px; }
+
+.comptes-demo .panel-heading { font-weight: 600; }
+.comptes-demo .list-group-item .label { float: right; margin-top: 2px; }
+.comptes-demo .list-group-item.active .text-muted { color: #e8f6f3; }
+.comptes-demo .list-group-item.active,
+.comptes-demo .list-group-item.active:hover,
+.comptes-demo .list-group-item.active:focus { background-color: #16a085; border-color: #16a085; }
+.comptes-demo .list-group-item.desactive { color: #95a5a6; }

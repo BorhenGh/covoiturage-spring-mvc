@@ -1,0 +1,417 @@
+/* =====================================================================
+   Covoiturage : feuille de style commune, chargée après Bootstrap 3
+   et après le CSS du gabarit de la page. Elle harmonise les trois
+   gabarits d'origine : SIMINTA (administration), ZONTAL (conducteur,
+   voyageur) et Business Frontpage (page d'accueil).
+
+   Couleurs : vert #16a085 / #117a65, bleu nuit #2c3e50 / #34495e,
+   orange #e67e22, rouge #c0392b, fond #f2f4f5.
+   ===================================================================== */
+
+/* ---------- base ---------- */
+body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.42857143;
+    color: #2c3e50;
+    background-color: #f2f4f5;
+}
+a { color: #117a65; }
+a:hover, a:focus { color: #0b5345; }
+h1, h2, h3, h4, h5 { font-weight: 600; }
+.text-vert { color: #16a085; }
+
+/* ---------- boutons ---------- */
+.btn { border-radius: 3px; }
+.btn-primary { background-color: #16a085; border-color: #138d75; }
+.btn-primary:hover, .btn-primary:focus, .btn-primary:active, .btn-primary.active,
+.btn-primary:active:hover, .btn-primary:active:focus, .open > .dropdown-toggle.btn-primary {
+    background-color: #117a65; border-color: #0e6655;
+}
+.btn-primary.disabled, .btn-primary[disabled], .btn-primary.disabled:hover, .btn-primary[disabled]:hover {
+    background-color: #16a085; border-color: #138d75;
+}
+.actions { white-space: nowrap; }
+/* cellule « personne » des listes de comptes : initiales, nom et login */
+/* les libellés .sr-only (position absolue) restent dans la zone qui défile */
+.table-responsive { position: relative; }
+/* tableaux DataTables : la bordure extérieure passe sur le cadre qui défile
+   (règle de Bootstrap 3 pour mobile, appliquée à toutes les largeurs) */
+.dataTables_wrapper .table-responsive { border: 1px solid #ddd; margin: 6px 0; }
+.dataTables_wrapper .table-responsive > table.dataTable { border: 0; margin: 0 !important; }
+.dataTables_wrapper .table-responsive > .table-bordered > thead > tr > th:first-child,
+.dataTables_wrapper .table-responsive > .table-bordered > tbody > tr > td:first-child { border-left: 0; }
+.dataTables_wrapper .table-responsive > .table-bordered > thead > tr > th:last-child,
+.dataTables_wrapper .table-responsive > .table-bordered > tbody > tr > td:last-child { border-right: 0; }
+.dataTables_wrapper .table-responsive > .table-bordered > tbody > tr:last-child > td { border-bottom: 0; }
+.cellule-personne { white-space: nowrap; }
+.trajet-par { display: block; font-weight: 400; color: #7f8c8d; }
+.cellule-personne .avatar { float: left; margin-top: 3px; }
+.cellule-personne .personne-texte { display: block; margin-left: 32px; line-height: 1.35; }
+.cellule-personne .personne-texte small { display: block; color: #7f8c8d; }
+.actions .btn, .actions form { margin: 2px 0; }
+.actions form { display: inline-block; }
+.barre-actions { margin-bottom: 20px; }
+.barre-actions .btn { margin: 0 6px 6px 0; }
+
+/* ---------- en-tête commun aux trois espaces ---------- */
+.covoit-navbar,
+.covoit-navbar.navbar-inverse,
+#navbar.covoit-navbar {
+    background-color: #2c3e50;
+    border: 0;
+    border-radius: 0;
+    margin-bottom: 0;
+    min-height: 56px;
+}
+.covoit-navbar .navbar-brand.covoit-brand,
+.navbar-brand.covoit-brand {
+    color: #fff;
+    font-size: 20px;
+    font-weight: 700;
+    height: 56px;
+    line-height: 30px;
+    padding: 13px 15px;
+    width: auto;
+}
+.navbar-brand.covoit-brand:hover, .navbar-brand.covoit-brand:focus { color: #fff; }
+.covoit-brand img {
+    display: inline-block;
+    width: 30px;
+    height: 30px;
+    margin: -3px 8px 0 0;
+    vertical-align: middle;
+}
+.covoit-brand small {
+    color: #a3e4d7;
+    font-size: 13px;
+    font-weight: 400;
+    margin-left: 4px;
+}
+.covoit-navbar .navbar-toggle {
+    background-color: transparent;
+    border: 1px solid rgba(255, 255, 255, .45);
+    margin-top: 11px;
+}
+.covoit-navbar .navbar-toggle:hover, .covoit-navbar .navbar-toggle:focus { background-color: #34495e; }
+.covoit-navbar .navbar-toggle .icon-bar { background-color: #fff; }
+.covoit-navbar .navbar-nav > li > a { color: #ecf0f1; }
+.covoit-navbar .navbar-nav > li > a:hover,
+.covoit-navbar .navbar-nav > li > a:focus { color: #fff; background-color: #34495e; }
+
+/* zone « utilisateur connecté » à droite de l'en-tête */
+.navbar-utilisateur {
+    float: right;
+    color: #ecf0f1;
+    margin: 11px 15px 0 0;
+    line-height: 34px;
+}
+.navbar-utilisateur .btn { margin-left: 10px; }
+/* pages de connexion : logo et bouton « Accueil » sur la même ligne, même sur mobile */
+@media (max-width: 767px) {
+    .navbar-public .navbar-header { float: left; }
+}
+.btn-sombre { color: #fff; background-color: transparent; border-color: rgba(255, 255, 255, .45); }
+.btn-sombre:hover, .btn-sombre:focus { color: #fff; background-color: #34495e; }
+
+/* ---------- avatars à initiales (pas de photo) ---------- */
+.avatar {
+    display: inline-block;
+    width: 32px;
+    height: 32px;
+    line-height: 32px;
+    border-radius: 50%;
+    background-color: #16a085;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    text-transform: uppercase;
+    vertical-align: middle;
+    margin-right: 8px;
+}
+.avatar-sm { width: 26px; height: 26px; line-height: 26px; font-size: 11px; margin-right: 6px; }
+.avatar-lg { width: 52px; height: 52px; line-height: 52px; font-size: 18px; }
+.avatar-orange { background-color: #e67e22; }
+.avatar-bleu { background-color: #2980b9; }
+.avatar-nuit { background-color: #34495e; }
+
+/* ---------- titres de page (identiques dans les deux gabarits) ---------- */
+#page-wrapper .page-header,
+.content-wrapper .page-head-line {
+    margin: 26px 0 22px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #16a085;
+    color: #2c3e50;
+    font-size: 26px;
+    font-weight: 600;
+    text-transform: none;
+}
+.page-sous-titre { margin: -12px 0 22px; color: #7f8c8d; }
+
+/* ---------- panneaux, tableaux, états vides ---------- */
+.panel { border-radius: 3px; box-shadow: 0 1px 2px rgba(0, 0, 0, .06); }
+.panel-default > .panel-heading {
+    background-color: #fff;
+    border-bottom-color: #e5e8ea;
+    color: #2c3e50;
+    font-weight: 600;
+}
+.panel-default > .panel-heading .fa { color: #16a085; margin-right: 4px; }
+.panel-heading .badge { margin-left: 6px; }
+.table > thead > tr > th { color: #566573; font-size: 13px; border-bottom-width: 1px; }
+.table > tbody > tr > td { vertical-align: middle; }
+.table .trajet-ligne { font-weight: 600; white-space: nowrap; }
+.table .trajet-ligne .fa { color: #95a5a6; margin: 0 3px; }
+.date-cellule { white-space: nowrap; }
+.label { font-size: 12px; font-weight: 600; padding: .3em .65em; }
+.etat-vide {
+    text-align: center;
+    padding: 36px 15px;
+    color: #7f8c8d;
+}
+.etat-vide > .fa {
+    display: block;
+    font-size: 44px;
+    color: #bdc3c7;
+    margin-bottom: 12px;
+}
+.etat-vide p { margin-bottom: 14px; }
+
+/* DataTables (en français, voir covoit.js) */
+.dataTables_wrapper .row { margin-bottom: 8px; }
+.dataTables_wrapper .dataTables_filter input { margin-left: 6px; }
+.dataTables_wrapper .dataTables_length select { display: inline-block; width: auto; margin: 0 4px; }
+.pagination > li > a, .pagination > li > span { color: #117a65; }
+.pagination > .active > a, .pagination > .active > a:hover, .pagination > .active > a:focus,
+.pagination > .active > span, .pagination > .active > span:hover {
+    background-color: #16a085; border-color: #16a085; color: #fff;
+}
+.dataTables_wrapper .dataTables_paginate .pagination { margin: 4px 0; }
+.dataTables_wrapper .dataTables_info { padding-top: 10px; color: #7f8c8d; }
+/* flèches de tri : icônes Font Awesome au lieu des images du gabarit (absentes du dépôt) */
+table.dataTable thead .sorting, table.dataTable thead .sorting_asc, table.dataTable thead .sorting_desc,
+table.dataTable thead .sorting_asc_disabled, table.dataTable thead .sorting_desc_disabled {
+    background: none; position: relative; padding-right: 22px; cursor: pointer;
+}
+table.dataTable thead .sorting:after, table.dataTable thead .sorting_asc:after, table.dataTable thead .sorting_desc:after {
+    font-family: FontAwesome; position: absolute; right: 8px; bottom: 8px; color: #b3b9bd;
+}
+table.dataTable thead .sorting:after { content: "\f0dc"; }
+table.dataTable thead .sorting_asc:after { content: "\f0de"; color: #16a085; }
+table.dataTable thead .sorting_desc:after { content: "\f0dd"; color: #16a085; }
+@media (max-width: 767px) {
+    .dataTables_wrapper .dataTables_filter, .dataTables_wrapper .dataTables_paginate { text-align: left; }
+    .dataTables_wrapper .dataTables_filter label, .dataTables_wrapper .dataTables_filter input { width: 100%; margin-left: 0; }
+}
+
+/* ---------- formulaires ---------- */
+.form-group label .obligatoire { color: #c0392b; margin-left: 2px; }
+.form-control:focus { border-color: #16a085; box-shadow: inset 0 1px 1px rgba(0, 0, 0, .075), 0 0 6px rgba(22, 160, 133, .45); }
+.has-error .help-block, .has-error .control-label { color: #c0392b; }
+.has-error .form-control { border-color: #c0392b; }
+.help-block { font-size: 13px; }
+.formulaire-pied { border-top: 1px solid #e5e8ea; padding-top: 15px; margin-top: 5px; }
+.formulaire-pied .btn { margin: 0 6px 6px 0; }
+fieldset legend { font-size: 15px; font-weight: 600; color: #566573; border-bottom-color: #e5e8ea; padding-bottom: 6px; }
+
+/* ---------- alertes après une action ---------- */
+.alert { border-radius: 3px; }
+.alert .fa { margin-right: 6px; }
+
+/* ---------- tuiles du tableau de bord ---------- */
+.tuile {
+    position: relative;
+    background-color: #fff;
+    border-left: 4px solid #16a085;
+    border-radius: 3px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .08);
+    padding: 16px 18px 14px;
+    margin-bottom: 20px;
+}
+.tuile > .fa {
+    position: absolute;
+    top: 16px;
+    right: 18px;
+    font-size: 34px;
+    color: #16a085;
+    opacity: .3;
+}
+.tuile-chiffre { font-size: 32px; font-weight: 700; line-height: 1.1; }
+.tuile-libelle { color: #7f8c8d; margin-bottom: 8px; }
+.tuile a { font-size: 13px; }
+.tuile-orange { border-left-color: #e67e22; }
+.tuile-orange > .fa { color: #e67e22; }
+.tuile-bleu { border-left-color: #2980b9; }
+.tuile-bleu > .fa { color: #2980b9; }
+.tuile-nuit { border-left-color: #34495e; }
+.tuile-nuit > .fa { color: #34495e; }
+.liste-a-traiter .list-group-item { border-left: 0; border-right: 0; }
+.liste-a-traiter .list-group-item:first-child { border-top: 0; }
+#graphe-trajets { height: 230px; }
+.legende-graphe { list-style: none; padding: 0; margin: 10px 0 0; text-align: center; }
+.legende-graphe li { display: inline-block; margin: 0 8px; font-size: 13px; }
+.legende-graphe i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; }
+
+/* ---------- gabarit administration (SIMINTA) ---------- */
+#wrapper { margin-top: 56px !important; background-color: #34495e; }
+#page-wrapper { background-color: #f2f4f5; padding-bottom: 30px; }
+#navbar .navbar-top-links > li > a {
+    color: #ecf0f1;
+    padding: 12px 15px;
+    min-height: 56px;
+    line-height: 32px;
+}
+#navbar .navbar-top-links > li > a:hover, #navbar .navbar-top-links > li > a:focus,
+#navbar .navbar-top-links .open > a { background-color: #34495e; color: #fff; }
+#navbar .navbar-top-links .dropdown-user { min-width: 200px; }
+#navbar .navbar-top-links .dropdown-menu li a { padding: 8px 20px; }
+.navbar-static-side ul li { border-bottom: 1px solid #2c3e50 !important; }
+#side-menu { background-color: #34495e; }
+#side-menu > li > a {
+    color: #ecf0f1;
+    height: auto;
+    padding: 14px 20px;
+    border-bottom: 0 !important;
+}
+#side-menu > li > a .fa { margin-right: 6px; color: #a3e4d7; }
+#side-menu > li > a:hover, #side-menu > li > a:focus { background-color: #2c3e50; color: #fff; }
+#side-menu > li.selected, #side-menu > li.selected > a { background-color: #16a085; color: #fff; }
+#side-menu > li.selected > a .fa { color: #fff; }
+.carte-admin { padding: 18px 20px; background-color: #2c3e50; color: #fff; }
+.carte-admin .avatar { float: left; margin-top: 2px; }
+.carte-admin strong { display: block; font-size: 15px; }
+.carte-admin span.role { color: #a3e4d7; font-size: 12px; }
+@media (min-width: 768px) {
+    /* le menu latéral reste ouvert sur tablette et ordinateur */
+    .sidebar-collapse.collapse { display: block !important; height: auto !important; }
+    #page-wrapper { min-height: 700px; }
+}
+@media (max-width: 767px) {
+    #wrapper { margin-top: 56px !important; }
+    #page-wrapper .page-header { font-size: 22px; }
+}
+
+/* ---------- gabarit conducteur / voyageur (ZONTAL) ---------- */
+.menu-section { background-color: #34495e; }
+.menu-section .navbar-collapse { border-top: 0; box-shadow: none; padding-left: 0; padding-right: 0; }
+#menu-top { margin: 0; }
+#menu-top > li > a {
+    color: #ecf0f1;
+    font-weight: 500;
+    padding: 14px 16px;
+    text-transform: none;
+}
+#menu-top > li > a .fa { margin-right: 5px; color: #a3e4d7; }
+#menu-top > li > a.menu-top-active,
+#menu-top > li > a.menu-top-active:hover { background-color: #16a085 !important; color: #fff; }
+#menu-top > li > a.menu-top-active .fa { color: #fff; }
+.menu-section .nav > li > a:hover, .menu-section .nav > li > a:focus { background-color: #2c3e50 !important; }
+.content-wrapper { margin-top: 0; padding-top: 4px; padding-bottom: 50px; min-height: 520px; }
+footer, .covoit-footer {
+    background-color: #2c3e50;
+    color: #bdc3c7;
+    font-size: 13px;
+    line-height: 1.6;
+    padding: 18px 0;
+    text-align: left;
+}
+footer a, footer a:hover, .covoit-footer a, .covoit-footer a:hover { color: #fff; }
+@media (max-width: 767px) {
+    .content-wrapper .page-head-line { font-size: 22px; }
+    #menu-top > li > a { padding: 11px 15px; }
+}
+
+/* ---------- pages de connexion et d'inscription ---------- */
+.page-connexion { padding: 30px 0 50px; }
+.panel-connexion { max-width: 440px; margin: 0 auto 20px; }
+.panel-connexion .panel-heading { text-align: center; padding: 18px 15px 14px; }
+.panel-connexion .panel-heading h1 { font-size: 21px; margin: 8px 0 0; }
+.panel-connexion .panel-heading img { width: 46px; height: 46px; }
+.panel-connexion .panel-body { padding: 20px 25px; }
+.panel-connexion .lien-bas { text-align: center; margin: 14px 0 0; }
+.comptes-demo { max-width: 440px; margin: 0 auto; font-size: 13px; }
+.comptes-demo .list-group-item { cursor: pointer; }
+.comptes-demo .list-group-item:hover { background-color: #f4f9f8; }
+.body-Login-back { background-color: #f2f4f5; }
+
+/* ---------- page d'accueil (Business Frontpage) ---------- */
+.business-header.covoit-hero {
+    height: auto;
+    min-height: 340px;
+    padding: 70px 0 120px;
+    background: #16a085 url("../img/route.svg") center bottom no-repeat;
+    background-size: cover;
+    color: #fff;
+}
+.covoit-hero h1 { font-size: 40px; font-weight: 700; margin: 0 0 12px; }
+.covoit-hero .lead { font-size: 19px; max-width: 620px; text-shadow: 0 0 8px rgba(0, 0, 0, .35); }
+.covoit-hero .btn { margin: 8px 8px 0 0; }
+.section-titre { margin: 40px 0 26px; font-size: 26px; }
+.espace-carte {
+    background-color: #fff;
+    border-radius: 3px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .1);
+    padding: 26px 20px 22px;
+    margin-bottom: 24px;
+    text-align: center;
+}
+.espace-carte h3 { margin: 14px 0 8px; }
+.espace-carte p { color: #566573; min-height: 40px; }
+.espace-carte .btn { margin: 4px 3px 0; }
+.espace-icone {
+    display: inline-block;
+    width: 84px;
+    height: 84px;
+    line-height: 84px;
+    border-radius: 50%;
+    background-color: #16a085;
+    color: #fff;
+    font-size: 36px;
+}
+.espace-icone.orange { background-color: #e67e22; }
+.espace-icone.nuit { background-color: #34495e; }
+.etape { text-align: center; padding: 0 10px 20px; }
+.etape-numero {
+    display: inline-block;
+    width: 38px;
+    height: 38px;
+    line-height: 34px;
+    border: 2px solid #16a085;
+    border-radius: 50%;
+    color: #16a085;
+    font-weight: 700;
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+@media (max-width: 767px) {
+    .business-header.covoit-hero { padding: 40px 0 90px; min-height: 0; }
+    .covoit-hero h1 { font-size: 29px; }
+    .covoit-hero .lead { font-size: 16px; }
+}
+
+/* ---------- recherche et cartes de trajets (voyageur) ---------- */
+.panel-recherche .form-group { margin-bottom: 10px; }
+.panel-recherche .btn { margin-top: 25px; }
+@media (max-width: 991px) { .panel-recherche .btn { margin-top: 0; } }
+.trajet-carte .panel-body { padding: 16px 18px; }
+.trajet-route { margin: 0 0 6px; font-size: 19px; }
+.trajet-route .fa { color: #95a5a6; margin: 0 4px; }
+.trajet-infos { color: #566573; margin-bottom: 6px; }
+.trajet-infos span { display: inline-block; margin-right: 14px; }
+.trajet-infos .fa { color: #16a085; margin-right: 3px; }
+.trajet-desc { color: #7f8c8d; margin-bottom: 6px; }
+.trajet-conducteur { margin: 0; color: #566573; }
+.trajet-action { text-align: right; }
+.trajet-places { margin-bottom: 8px; color: #566573; }
+.trajet-places strong { font-size: 22px; color: #2c3e50; }
+@media (max-width: 767px) {
+    .trajet-action { text-align: left; border-top: 1px solid #eee; margin-top: 10px; padding-top: 10px; }
+}
+
+/* ---------- divers ---------- */
+.modal-content { border-radius: 3px; }
+.resume-trajet { background-color: #f4f9f8; border-left: 3px solid #16a085; padding: 10px 14px; margin-bottom: 15px; }
+
+/* pied de page de l'accueil : pas de marge sous le pied (gabarit Business Frontpage) */
+.covoit-footer { margin: 40px 0 0; }
