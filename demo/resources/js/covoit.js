@@ -64,7 +64,7 @@
                 '<h4 class="modal-title" id="modal-confirmation-titre"></h4></div>' +
                 '<div class="modal-body"><p class="js-message"></p></div>' +
                 '<div class="modal-footer">' +
-                '<button type="button" class="btn btn-default" data-dismiss="modal">Annuler</button>' +
+                '<button type="button" class="btn btn-default js-non" data-dismiss="modal"></button>' +
                 '<button type="button" class="btn js-oui"></button>' +
                 '</div></div></div></div>'
             ).appendTo('body');
@@ -72,6 +72,8 @@
         options = options || {};
         $m.find('.modal-title').text(options.titre || 'Confirmation');
         $m.find('.js-message').text(message);
+        /* « Retour » et non « Annuler » : l'action confirmée est souvent elle-même une annulation */
+        $m.find('.js-non').text(options.retour || 'Retour');
         $m.find('.js-oui')
             .attr('class', 'btn js-oui ' + (options.classe || 'btn-danger'))
             .text(options.bouton || 'Confirmer')
@@ -93,7 +95,8 @@
         Covoit.confirmer($el.attr('data-confirm'), {
             titre: $el.attr('data-confirm-titre'),
             bouton: $el.attr('data-confirm-bouton'),
-            classe: $el.attr('data-confirm-classe')
+            classe: $el.attr('data-confirm-classe'),
+            retour: $el.attr('data-confirm-retour')
         }, function () {
             var href = $el.attr('href');
             if ($el.is('a') && href && href !== '#') {
