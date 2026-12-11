@@ -23,7 +23,7 @@
                                     <th>Trajet</th>
                                     <th>Départ</th>
                                     <th>Demandée le</th>
-                                    <th>Message</th>
+                                    <th class="hidden-xs hidden-sm">Message</th>
                                     <th>Statut</th>
                                     <th class="no-sort">Actions</th>
                                 </tr>
@@ -36,7 +36,7 @@
                                     <td class="trajet-ligne"><c:out value="${r.trajet.lieu_depart}" /> <i class="fa fa-long-arrow-right"></i> <c:out value="${r.trajet.lieu_arrivee}" /></td>
                                     <td class="date-cellule"><span class="hidden"><fmt:formatDate value="${r.trajet.date_depart}" pattern="yyyy-MM-dd" /></span><fmt:formatDate value="${r.trajet.date_depart}" pattern="dd/MM/yyyy" /></td>
                                     <td class="date-cellule"><span class="hidden"><fmt:formatDate value="${r.date_reserv}" pattern="yyyy-MM-dd HH:mm" /></span><fmt:formatDate value="${r.date_reserv}" pattern="dd/MM/yyyy 'à' HH:mm" /></td>
-                                    <td><c:choose><c:when test="${empty r.contenu_reserv}"><span class="text-muted">—</span></c:when><c:otherwise><c:out value="${r.contenu_reserv}" /></c:otherwise></c:choose></td>
+                                    <td class="hidden-xs hidden-sm"><c:choose><c:when test="${empty r.contenu_reserv}"><span class="text-muted">—</span></c:when><c:otherwise><c:out value="${r.contenu_reserv}" /></c:otherwise></c:choose></td>
                                     <td><%@ include file="inc/etiquette-reservation.jspf" %></td>
                                     <td class="actions">
                                         <c:choose>

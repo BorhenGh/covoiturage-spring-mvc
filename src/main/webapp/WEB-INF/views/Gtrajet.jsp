@@ -26,9 +26,9 @@
                                 <tr>
                                     <th>Trajet</th>
                                     <th>Départ</th>
-                                    <th>Arrivée</th>
-                                    <th>Rendez-vous</th>
-                                    <th>Distance</th>
+                                    <th class="hidden-xs hidden-sm">Arrivée</th>
+                                    <th class="hidden-xs hidden-sm">Rendez-vous</th>
+                                    <th class="hidden-xs hidden-sm">Distance</th>
                                     <th>Places libres</th>
                                     <th>Statut</th>
                                     <th class="no-sort">Actions</th>
@@ -40,14 +40,14 @@
                                 <tr>
                                     <td class="trajet-ligne"><c:out value="${tr.lieu_depart}" /> <i class="fa fa-long-arrow-right"></i> <c:out value="${tr.lieu_arrivee}" /></td>
                                     <td class="date-cellule"><span class="hidden"><fmt:formatDate value="${tr.date_depart}" pattern="yyyy-MM-dd" /></span><fmt:formatDate value="${tr.date_depart}" pattern="dd/MM/yyyy" /></td>
-                                    <td class="date-cellule"><fmt:formatDate value="${tr.date_arrivee}" pattern="dd/MM/yyyy" /></td>
-                                    <td><c:out value="${tr.lieu}" /></td>
-                                    <td>${tr.distance} km</td>
+                                    <td class="date-cellule hidden-xs hidden-sm"><fmt:formatDate value="${tr.date_arrivee}" pattern="dd/MM/yyyy" /></td>
+                                    <td class="hidden-xs hidden-sm"><c:out value="${tr.lieu}" /></td>
+                                    <td class="hidden-xs hidden-sm">${tr.distance} km</td>
                                     <td>${tr.nb_places}</td>
                                     <td><%@ include file="inc/etiquette-trajet.jspf" %></td>
                                     <td class="actions">
-                                        <a class="btn btn-default btn-xs" href="modifierTr.html?id=${tr.id}"><i class="fa fa-pencil"></i> Modifier</a>
-                                        <a class="btn btn-danger btn-xs" href="supprimerTr.html?id=${tr.id}" data-confirm="Supprimer le trajet ${routeTr} ? Les réservations de ce trajet seront aussi supprimées." data-confirm-bouton="Supprimer"><i class="fa fa-trash-o"></i> Supprimer</a>
+                                        <a class="btn btn-default btn-xs" href="modifierTr.html?id=${tr.id}" title="Modifier"><i class="fa fa-pencil"></i><span class="btn-libelle"> Modifier</span></a>
+                                        <a class="btn btn-danger btn-xs" href="supprimerTr.html?id=${tr.id}" data-confirm="Supprimer le trajet ${routeTr} ? Les réservations de ce trajet seront aussi supprimées." data-confirm-bouton="Supprimer" title="Supprimer"><i class="fa fa-trash-o"></i><span class="btn-libelle"> Supprimer</span></a>
                                     </td>
                                 </tr>
                                 </c:forEach>

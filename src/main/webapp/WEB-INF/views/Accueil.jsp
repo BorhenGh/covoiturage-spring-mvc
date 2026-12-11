@@ -42,7 +42,7 @@
         </div>
 
         <div class="row">
-            <div class="col-md-7">
+            <div class="col-lg-7">
                 <div class="panel panel-default">
                     <div class="panel-heading"><i class="fa fa-clock-o"></i> Trajets à valider <span class="badge">${nbTrajetsAttente}</span></div>
                     <c:choose>
@@ -61,8 +61,8 @@
                                             <td class="trajet-ligne"><c:out value="${tr.lieu_depart}" /> <i class="fa fa-long-arrow-right"></i> <c:out value="${tr.lieu_arrivee}" /><small class="trajet-par">par <c:out value="${tr.conducteur.prenom} ${tr.conducteur.nom}" /></small></td>
                                             <td class="date-cellule"><fmt:formatDate value="${tr.date_depart}" pattern="dd/MM/yyyy" /></td>
                                             <td class="actions">
-                                                <a class="btn btn-success btn-xs" href="validerTr.html?id=${tr.id}&amp;retour=accueil"><i class="fa fa-check"></i> Valider</a>
-                                                <a class="btn btn-danger btn-xs" href="annulerTr.html?id=${tr.id}&amp;retour=accueil" data-confirm="Annuler ce trajet ? Il ne sera pas proposé aux voyageurs." data-confirm-bouton="Annuler le trajet"><i class="fa fa-ban"></i> Annuler</a>
+                                                <a class="btn btn-success btn-xs" href="validerTr.html?id=${tr.id}&amp;retour=accueil" title="Valider"><i class="fa fa-check"></i><span class="btn-libelle"> Valider</span></a>
+                                                <a class="btn btn-danger btn-xs" href="annulerTr.html?id=${tr.id}&amp;retour=accueil" data-confirm="Annuler ce trajet ? Il ne sera pas proposé aux voyageurs." data-confirm-bouton="Annuler le trajet" title="Annuler"><i class="fa fa-ban"></i><span class="btn-libelle"> Annuler</span></a>
                                             </td>
                                         </tr>
                                         </c:forEach>
@@ -73,7 +73,7 @@
                     </c:choose>
                 </div>
             </div>
-            <div class="col-md-5">
+            <div class="col-lg-5">
                 <div class="panel panel-default">
                     <div class="panel-heading"><i class="fa fa-user-plus"></i> Inscriptions à valider</div>
                     <div class="list-group liste-a-traiter">

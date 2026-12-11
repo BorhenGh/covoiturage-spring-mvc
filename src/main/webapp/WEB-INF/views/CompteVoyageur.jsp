@@ -18,10 +18,10 @@
                             <thead>
                                 <tr>
                                     <th>Voyageur</th>
-                                    <th>Âge</th>
-                                    <th>CIN</th>
+                                    <th class="hidden-xs hidden-sm hidden-md">Âge</th>
+                                    <th class="hidden-xs hidden-sm hidden-md">CIN</th>
                                     <th>Ville</th>
-                                    <th>E-mail</th>
+                                    <th class="hidden-xs hidden-sm hidden-md">E-mail</th>
                                     <th>Statut</th>
                                     <th class="no-sort">Actions</th>
                                 </tr>
@@ -31,14 +31,15 @@
                                 <c:set var="nomU"><c:out value="${u.prenom} ${u.nom}" /></c:set>
                                 <tr>
                                     <td class="cellule-personne"><span class="avatar avatar-sm avatar-bleu"><c:out value="${fn:substring(u.prenom, 0, 1)}${fn:substring(u.nom, 0, 1)}" /></span><span class="personne-texte"><strong>${nomU}</strong><small><c:out value="${u.login}" /></small></span></td>
-                                    <td>${u.age}</td>
-                                    <td><fmt:formatNumber value="${u.cin}" minIntegerDigits="8" groupingUsed="false" /></td>
+                                    <td class="hidden-xs hidden-sm hidden-md">${u.age}</td>
+                                    <td class="hidden-xs hidden-sm hidden-md"><fmt:formatNumber value="${u.cin}" minIntegerDigits="8" groupingUsed="false" /></td>
                                     <td><c:out value="${u.ville}" /></td>
-                                    <td><c:out value="${u.mail}" /></td>
+                                    <td class="hidden-xs hidden-sm hidden-md"><c:out value="${u.mail}" /></td>
                                     <td><%@ include file="inc/etiquette-compte.jspf" %></td>
                                     <td class="actions">
                                         <c:if test="${u.etat != 'valider'}">
-                                            <a class="btn btn-success btn-xs" href="validerVoy.html?id=${u.id}"><i class="fa fa-check"></i> ${u.etat == 'desactiver' ? 'Réactiver' : 'Valider'}</a>
+                                            <c:set var="libelleValider" value="${u.etat == 'desactiver' ? 'Réactiver' : 'Valider'}" />
+                                            <a class="btn btn-success btn-xs" href="validerVoy.html?id=${u.id}" title="${libelleValider}"><i class="fa fa-check"></i><span class="btn-libelle"> ${libelleValider}</span></a>
                                         </c:if>
                                         <a class="btn btn-default btn-xs" href="modifierVoy.html?id=${u.id}" title="Modifier"><i class="fa fa-pencil"></i><span class="sr-only">Modifier</span></a>
                                         <c:if test="${u.etat == 'valider'}">

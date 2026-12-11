@@ -32,7 +32,7 @@
             </button>
             <a class="navbar-brand covoit-brand" href="Accueil.html"><img src="resources/img/logo-covoit.svg" alt=""> Covoiturage <small class="hidden-xs">Administration</small></a>
         </div>
-        <ul class="nav navbar-top-links navbar-right hidden-xs">
+        <ul class="nav navbar-top-links navbar-right hidden-xs hidden-sm">
             <li class="dropdown">
                 <a class="dropdown-toggle" data-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false">
                     <span class="avatar avatar-sm avatar-orange"><c:out value="${initialesAdmin}" /></span><c:out value="${adminConnecter.login}" /> <span class="caret"></span>

@@ -20,8 +20,8 @@
                                     <th>Trajet</th>
                                     <th>Conducteur</th>
                                     <th>Départ</th>
-                                    <th>Rendez-vous</th>
-                                    <th>Distance</th>
+                                    <th class="hidden-xs hidden-sm hidden-md">Rendez-vous</th>
+                                    <th class="hidden-xs hidden-sm hidden-md">Distance</th>
                                     <th>Places libres</th>
                                     <th>Statut</th>
                                     <th class="no-sort">Actions</th>
@@ -34,16 +34,16 @@
                                     <td class="trajet-ligne"><c:out value="${tr.lieu_depart}" /> <i class="fa fa-long-arrow-right"></i> <c:out value="${tr.lieu_arrivee}" /></td>
                                     <td><c:out value="${tr.conducteur.prenom} ${tr.conducteur.nom}" /></td>
                                     <td class="date-cellule"><span class="hidden"><fmt:formatDate value="${tr.date_depart}" pattern="yyyy-MM-dd" /></span><fmt:formatDate value="${tr.date_depart}" pattern="dd/MM/yyyy" /></td>
-                                    <td><c:out value="${tr.lieu}" /></td>
-                                    <td>${tr.distance} km</td>
+                                    <td class="hidden-xs hidden-sm hidden-md"><c:out value="${tr.lieu}" /></td>
+                                    <td class="hidden-xs hidden-sm hidden-md">${tr.distance} km</td>
                                     <td>${tr.nb_places}</td>
                                     <td><span class="hidden">${tr.etat == 'accepter' ? 2 : (tr.etat == 'annuler' ? 3 : 1)}</span><%@ include file="inc/etiquette-trajet.jspf" %></td>
                                     <td class="actions">
                                         <c:if test="${tr.etat != 'accepter'}">
-                                            <a class="btn btn-success btn-xs" href="validerTr.html?id=${tr.id}"><i class="fa fa-check"></i> Valider</a>
+                                            <a class="btn btn-success btn-xs" href="validerTr.html?id=${tr.id}" title="Valider"><i class="fa fa-check"></i><span class="btn-libelle"> Valider</span></a>
                                         </c:if>
                                         <c:if test="${tr.etat != 'annuler'}">
-                                            <a class="btn btn-danger btn-xs" href="annulerTr.html?id=${tr.id}" data-confirm="Annuler le trajet ${routeTr} ? Il ne sera plus proposé aux voyageurs." data-confirm-bouton="Annuler le trajet"><i class="fa fa-ban"></i> Annuler</a>
+                                            <a class="btn btn-danger btn-xs" href="annulerTr.html?id=${tr.id}" data-confirm="Annuler le trajet ${routeTr} ? Il ne sera plus proposé aux voyageurs." data-confirm-bouton="Annuler le trajet" title="Annuler"><i class="fa fa-ban"></i><span class="btn-libelle"> Annuler</span></a>
                                         </c:if>
                                     </td>
                                 </tr>

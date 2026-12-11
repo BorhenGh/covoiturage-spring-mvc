@@ -28,7 +28,7 @@
                                     <th>Départ</th>
                                     <th>Conducteur</th>
                                     <th>Rendez-vous</th>
-                                    <th>Demandée le</th>
+                                    <th class="hidden-xs">Demandée le</th>
                                     <th>Statut</th>
                                     <th class="no-sort">Actions</th>
                                 </tr>
@@ -41,7 +41,7 @@
                                     <td class="date-cellule"><span class="hidden"><fmt:formatDate value="${r.trajet.date_depart}" pattern="yyyy-MM-dd" /></span><fmt:formatDate value="${r.trajet.date_depart}" pattern="dd/MM/yyyy" /></td>
                                     <td><c:out value="${r.trajet.conducteur.prenom} ${r.trajet.conducteur.nom}" /></td>
                                     <td><c:out value="${r.trajet.lieu}" /></td>
-                                    <td class="date-cellule"><span class="hidden"><fmt:formatDate value="${r.date_reserv}" pattern="yyyy-MM-dd HH:mm" /></span><fmt:formatDate value="${r.date_reserv}" pattern="dd/MM/yyyy" /></td>
+                                    <td class="date-cellule hidden-xs"><span class="hidden"><fmt:formatDate value="${r.date_reserv}" pattern="yyyy-MM-dd HH:mm" /></span><fmt:formatDate value="${r.date_reserv}" pattern="dd/MM/yyyy" /></td>
                                     <td>
                                         <%@ include file="inc/etiquette-reservation.jspf" %>
                                         <c:if test="${r.trajet.etat == 'annuler'}"><br><span class="label label-default">Trajet annulé</span></c:if>
@@ -49,10 +49,10 @@
                                     <td class="actions">
                                         <c:choose>
                                             <c:when test="${r.etat == 'refusee'}">
-                                                <a class="btn btn-default btn-xs" href="annulerReservation.html?id=${r.id}" data-confirm="Retirer cette demande refusée de votre liste ?" data-confirm-bouton="Retirer" data-confirm-classe="btn-primary"><i class="fa fa-times"></i> Retirer</a>
+                                                <a class="btn btn-default btn-xs" href="annulerReservation.html?id=${r.id}" data-confirm="Retirer cette demande refusée de votre liste ?" data-confirm-bouton="Retirer" data-confirm-classe="btn-primary" title="Retirer"><i class="fa fa-times"></i><span class="btn-libelle"> Retirer</span></a>
                                             </c:when>
                                             <c:otherwise>
-                                                <a class="btn btn-danger btn-xs" href="annulerReservation.html?id=${r.id}" data-confirm="Annuler votre réservation pour ${routeTr} ? La place sera rendue au conducteur." data-confirm-bouton="Annuler la réservation"><i class="fa fa-ban"></i> Annuler</a>
+                                                <a class="btn btn-danger btn-xs" href="annulerReservation.html?id=${r.id}" data-confirm="Annuler votre réservation pour ${routeTr} ? La place sera rendue au conducteur." data-confirm-bouton="Annuler la réservation" title="Annuler"><i class="fa fa-ban"></i><span class="btn-libelle"> Annuler</span></a>
                                             </c:otherwise>
                                         </c:choose>
                                     </td>

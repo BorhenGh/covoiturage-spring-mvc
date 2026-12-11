@@ -44,6 +44,7 @@
                 oLanguage: Covoit.langueTableaux,
                 aaSorting: [[colonne, $t.attr('data-tri-sens') || 'asc']],
                 aoColumnDefs: [{ bSortable: false, aTargets: ['no-sort'] }],
+                bAutoWidth: false, // largeurs laissées au navigateur : elles suivent la rotation de l'écran
                 iDisplayLength: 10,
                 aLengthMenu: [[10, 25, 50, -1], [10, 25, 50, 'Tout']]
             });
@@ -214,12 +215,34 @@
         $m.find('textarea').val('');
     });
 
+    /* ---------- tableau plus large que l'écran : une ligne le signale ---------- */
+
+    Covoit.aideDefilement = function () {
+        $('.table-responsive').each(function () {
+            var $t = $(this);
+            var $aide = $t.next('.aide-defilement');
+            var deborde = this.scrollWidth > this.clientWidth + 1;
+            if (deborde && !$aide.length) {
+                $aide = $('<p class="aide-defilement"><i class="fa fa-arrows-h"></i>Faites glisser le tableau pour voir toutes les colonnes.</p>').insertAfter($t);
+            }
+            $aide.toggle(deborde);
+        });
+    };
+
+    var minuteur = null;
+    $(window).on('load', Covoit.aideDefilement); // après le chargement des polices
+    $(window).on('resize', function () {
+        window.clearTimeout(minuteur);
+        minuteur = window.setTimeout(Covoit.aideDefilement, 150);
+    });
+
     /* ---------- au chargement ---------- */
 
     $(function () {
         $('form.js-valider').attr('novalidate', 'novalidate');
         Covoit.initTableaux();
         Covoit.grapheTrajets();
+        Covoit.aideDefilement();
     });
 
 }(jQuery, window, document));

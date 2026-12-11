@@ -413,7 +413,7 @@
             '<button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".sidebar-collapse">' + BOUTON_MENU + '</button>' +
             '<a class="navbar-brand covoit-brand" href="Accueil.html">' + LOGO + ' Covoiturage <small class="hidden-xs">Administration</small></a>' +
             '</div>' +
-            '<ul class="nav navbar-top-links navbar-right hidden-xs"><li class="dropdown">' +
+            '<ul class="nav navbar-top-links navbar-right hidden-xs hidden-sm"><li class="dropdown">' +
             '<a class="dropdown-toggle" data-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false">' +
             '<span class="avatar avatar-sm avatar-orange">' + ini + '</span>' + e(moi.login) + ' <span class="caret"></span></a>' +
             '<ul class="dropdown-menu dropdown-user">' +
@@ -486,8 +486,8 @@
         return e(t.depart) + ' <i class="fa fa-long-arrow-right"></i> ' + e(t.arrivee);
     }
 
-    function celluleDate(iso) {
-        return '<td class="date-cellule"><span class="hidden">' + iso + '</span>' + dateFr(iso) + '</td>';
+    function celluleDate(iso, classe) {
+        return '<td class="date-cellule' + (classe ? ' ' + classe : '') + '"><span class="hidden">' + iso + '</span>' + dateFr(iso) + '</td>';
     }
 
     function etiquetteTrajet(t) {
@@ -520,8 +520,17 @@
         return '<span class="hidden">1</span><span class="label label-warning">En attente</span>';
     }
 
+    /* Colonnes secondaires des tableaux (classes Bootstrap 3, comme dans les JSP) */
+    var GRAND = 'hidden-xs hidden-sm hidden-md'; // visible à partir de 1200 px
+    var MOYEN = 'hidden-xs hidden-sm';           // visible à partir de 992 px
+
+    function td(contenu, classe) {
+        return '<td' + (classe ? ' class="' + classe + '"' : '') + '>' + contenu + '</td>';
+    }
+
+    /* bouton d'action : libellé affiché sur grand écran, icône seule en dessous (voir .btn-libelle) */
     function bouton(classe, icone, libelle, attributs) {
-        return '<a class="btn ' + classe + ' btn-xs" ' + attributs + '><i class="fa ' + icone + '"></i> ' + libelle + '</a> ';
+        return '<a class="btn ' + classe + ' btn-xs" title="' + libelle + '" ' + attributs + '><i class="fa ' + icone + '"></i><span class="btn-libelle"> ' + libelle + '</span></a> ';
     }
 
     /* bouton icône seule (titre au survol, libellé lu par les lecteurs d'écran) */
@@ -547,7 +556,10 @@
         return '<table class="table table-striped table-bordered table-hover js-datatable" data-tri-colonne="' + tri + '"' +
             (sens ? ' data-tri-sens="' + sens + '"' : '') + '><thead><tr>' +
             $.map(entetes, function (h) {
-                return h === 'Actions' ? '<th class="no-sort">Actions</th>' : '<th>' + h + '</th>';
+                if (h === 'Actions') {
+                    return '<th class="no-sort">Actions</th>';
+                }
+                return $.isArray(h) ? '<th class="' + h[1] + '">' + h[0] + '</th>' : '<th>' + h + '</th>';
             }).join('') +
             '</tr></thead><tbody>' + lignes + '</tbody></table>';
     }
@@ -766,9 +778,9 @@
                 }).join('') + '</tbody></table></div>';
         }
 
-        h += '<div class="row"><div class="col-md-7">' +
+        h += '<div class="row"><div class="col-lg-7">' +
             panneau('fa-clock-o', 'Trajets à valider', aValider.length, corps) +
-            '</div><div class="col-md-5">' +
+            '</div><div class="col-lg-5">' +
             panneau('fa-user-plus', 'Inscriptions à valider', null,
                 '<div class="list-group liste-a-traiter">' +
                 '<a class="list-group-item" href="CompteConducteur.html"><span class="badge">' + condAttente + '</span><i class="fa fa-car fa-fw"></i> Conducteurs</a>' +
@@ -793,7 +805,7 @@
         if (!liste.length) {
             corps = etatVide(icone, 'Aucun ' + role + ' inscrit pour le moment.');
         } else {
-            corps = tableau([cond ? 'Conducteur' : 'Voyageur', 'Âge', 'CIN', 'Ville', 'E-mail', 'Statut', 'Actions'],
+            corps = tableau([cond ? 'Conducteur' : 'Voyageur', ['Âge', GRAND], ['CIN', GRAND], 'Ville', ['E-mail', GRAND], 'Statut', 'Actions'],
                 $.map(liste, function (x) {
                     var nom = nomComplet(x), id = ' data-id="' + x.id + '"';
                     var actions = '';
@@ -812,7 +824,7 @@
                                 'Ses réservations seront annulées et les places rendues aux conducteurs.'), 'Supprimer'));
                     return '<tr><td class="cellule-personne">' + avatar(x, cond ? '' : 'avatar-bleu') +
                         '<span class="personne-texte"><strong>' + e(nom) + '</strong><small>' + e(x.login) + '</small></span></td>' +
-                        '<td>' + x.age + '</td><td>' + cin8(x.cin) + '</td><td>' + e(x.ville) + '</td><td>' + e(x.mail) + '</td>' +
+                        td(x.age, GRAND) + td(cin8(x.cin), GRAND) + td(e(x.ville)) + td(e(x.mail), GRAND) +
                         '<td>' + etiquetteCompte(x) + '</td><td class="actions">' + actions + '</td></tr>';
                 }).join(''), 5);
         }
@@ -841,7 +853,7 @@
         if (!liste.length) {
             corps = etatVide('fa-road', 'Aucun trajet publié pour le moment.');
         } else {
-            corps = tableau(['Trajet', 'Conducteur', 'Départ', 'Rendez-vous', 'Distance', 'Places libres', 'Statut', 'Actions'],
+            corps = tableau(['Trajet', 'Conducteur', 'Départ', ['Rendez-vous', GRAND], ['Distance', GRAND], 'Places libres', 'Statut', 'Actions'],
                 $.map(liste, function (t) {
                     var actions = '';
                     if (t.etat !== 'accepter') {
@@ -853,7 +865,7 @@
                     }
                     var tri = t.etat === 'accepter' ? 2 : (t.etat === 'annuler' ? 3 : 1);
                     return '<tr><td class="trajet-ligne">' + route(t) + '</td><td>' + e(nomComplet(utilisateur(t.conducteur))) + '</td>' +
-                        celluleDate(t.dateDepart) + '<td>' + e(t.lieu) + '</td><td>' + t.distance + ' km</td><td>' + t.places + '</td>' +
+                        celluleDate(t.dateDepart) + td(e(t.lieu), GRAND) + td(t.distance + ' km', GRAND) + td(t.places) +
                         '<td><span class="hidden">' + tri + '</span>' + etiquetteTrajet(t) + '</td><td class="actions">' + actions + '</td></tr>';
                 }).join(''), 6);
         }
@@ -921,10 +933,10 @@
         if (!liste.length) {
             corps = etatVide('fa-road', 'Vous n\'avez publié aucun trajet pour le moment.', publier + 'Publier mon premier trajet</a>');
         } else {
-            corps = tableau(['Trajet', 'Départ', 'Arrivée', 'Rendez-vous', 'Distance', 'Places libres', 'Statut', 'Actions'],
+            corps = tableau(['Trajet', 'Départ', ['Arrivée', MOYEN], ['Rendez-vous', MOYEN], ['Distance', MOYEN], 'Places libres', 'Statut', 'Actions'],
                 $.map(liste, function (t) {
                     return '<tr><td class="trajet-ligne">' + route(t) + '</td>' + celluleDate(t.dateDepart) +
-                        '<td class="date-cellule">' + dateFr(t.dateArrivee) + '</td><td>' + e(t.lieu) + '</td><td>' + t.distance + ' km</td>' +
+                        td(dateFr(t.dateArrivee), 'date-cellule ' + MOYEN) + td(e(t.lieu), MOYEN) + td(t.distance + ' km', MOYEN) +
                         '<td>' + t.places + '</td><td>' + etiquetteTrajet(t) + '</td><td class="actions">' +
                         bouton('btn-default', 'fa-pencil', 'Modifier', 'href="modifierTr.html?id=' + t.id + '"') +
                         bouton('btn-danger', 'fa-trash-o', 'Supprimer', 'href="#" data-action="supprimerTrajet" data-id="' + t.id + '"' +
@@ -986,7 +998,7 @@
         if (!liste.length) {
             corps = etatVide('fa-inbox', 'Aucune demande de réservation pour le moment.');
         } else {
-            corps = tableau(['Voyageur', 'Trajet', 'Départ', 'Demandée le', 'Message', 'Statut', 'Actions'],
+            corps = tableau(['Voyageur', 'Trajet', 'Départ', 'Demandée le', ['Message', MOYEN], 'Statut', 'Actions'],
                 $.map(liste, function (r) {
                     var t = trajet(r.trajet), v = utilisateur(r.voyageur), nom = nomComplet(v), actions;
                     if (r.etat === 'en attente') {
@@ -999,7 +1011,7 @@
                     return '<tr><td>' + avatar(v, 'avatar-bleu') + e(nom) + '</td><td class="trajet-ligne">' + route(t) + '</td>' +
                         celluleDate(t.dateDepart) +
                         '<td class="date-cellule"><span class="hidden">' + instantIso(r.date) + '</span>' + instantFr(r.date, true) + '</td>' +
-                        '<td>' + (r.message ? e(r.message) : '<span class="text-muted">—</span>') + '</td>' +
+                        td(r.message ? e(r.message) : '<span class="text-muted">—</span>', MOYEN) +
                         '<td>' + etiquetteReservation(r) + '</td><td class="actions">' + actions + '</td></tr>';
                 }).join(''), 5);
         }
@@ -1111,7 +1123,7 @@
         if (!liste.length) {
             corps = etatVide('fa-ticket', 'Vous n\'avez pas encore de réservation.', chercher + 'Trouver un trajet</a>');
         } else {
-            corps = tableau(['Trajet', 'Départ', 'Conducteur', 'Rendez-vous', 'Demandée le', 'Statut', 'Actions'],
+            corps = tableau(['Trajet', 'Départ', 'Conducteur', 'Rendez-vous', ['Demandée le', 'hidden-xs'], 'Statut', 'Actions'],
                 $.map(liste, function (r) {
                     var t = trajet(r.trajet), action, id = ' data-id="' + r.id + '"';
                     if (r.etat === 'refusee') {
@@ -1123,7 +1135,7 @@
                     }
                     return '<tr><td class="trajet-ligne">' + route(t) + '</td>' + celluleDate(t.dateDepart) +
                         '<td>' + e(nomComplet(utilisateur(t.conducteur))) + '</td><td>' + e(t.lieu) + '</td>' +
-                        '<td class="date-cellule"><span class="hidden">' + instantIso(r.date) + '</span>' + instantFr(r.date, false) + '</td>' +
+                        '<td class="date-cellule hidden-xs"><span class="hidden">' + instantIso(r.date) + '</span>' + instantFr(r.date, false) + '</td>' +
                         '<td>' + etiquetteReservation(r) + (t.etat === 'annuler' ? '<br><span class="label label-default">Trajet annulé</span>' : '') + '</td>' +
                         '<td class="actions">' + action + '</td></tr>';
                 }).join(''), 1, 'desc');
