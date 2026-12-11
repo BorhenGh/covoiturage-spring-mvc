@@ -31,6 +31,7 @@
                             <tbody>
                                 <c:forEach items="${listR}" var="r">
                                 <c:set var="nomV"><c:out value="${r.voyageur.prenom} ${r.voyageur.nom}" /></c:set>
+                                <c:set var="routeTr"><c:out value="${r.trajet.lieu_depart} → ${r.trajet.lieu_arrivee}" /></c:set>
                                 <tr>
                                     <td><span class="avatar avatar-sm avatar-bleu"><c:out value="${fn:substring(r.voyageur.prenom, 0, 1)}${fn:substring(r.voyageur.nom, 0, 1)}" /></span>${nomV}</td>
                                     <td class="trajet-ligne"><c:out value="${r.trajet.lieu_depart}" /> <i class="fa fa-long-arrow-right"></i> <c:out value="${r.trajet.lieu_arrivee}" /></td>
@@ -41,8 +42,8 @@
                                     <td class="actions">
                                         <c:choose>
                                             <c:when test="${r.etat == 'en attente'}">
-                                                <a class="btn btn-success btn-xs" href="accepterDemande.html?id=${r.id}"><i class="fa fa-check"></i> Accepter</a>
-                                                <a class="btn btn-danger btn-xs" href="refuserDemande.html?id=${r.id}" data-confirm="Refuser la demande de ${nomV} ? La place sera de nouveau proposée aux voyageurs." data-confirm-bouton="Refuser"><i class="fa fa-times"></i> Refuser</a>
+                                                <a class="btn btn-success btn-xs" href="accepterDemande.html?id=${r.id}" title="Accepter"><i class="fa fa-check"></i><span class="btn-libelle"> Accepter</span></a>
+                                                <a class="btn btn-danger btn-xs" href="refuserDemande.html?id=${r.id}" data-confirm="Refuser la demande de réservation (${nomV}, ${routeTr}) ? La place sera de nouveau proposée aux voyageurs." data-confirm-bouton="Refuser" title="Refuser"><i class="fa fa-times"></i><span class="btn-libelle"> Refuser</span></a>
                                             </c:when>
                                             <c:otherwise><span class="text-muted">Réponse envoyée</span></c:otherwise>
                                         </c:choose>

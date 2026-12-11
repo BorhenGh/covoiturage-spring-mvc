@@ -132,13 +132,13 @@ public class AdministrateurController {
 
 	@RequestMapping(value = "/validerCond")
 	public String validerCond(@RequestParam("id") int id, HttpSession session, RedirectAttributes flash) {
-		return changerEtatConducteur(id, "valider", "Le compte de %s a été validé.", session, flash);
+		return changerEtatConducteur(id, "valider", "Compte validé : %s.", session, flash);
 	}
 
 	/** Désactiver ne supprime plus le compte : il ne peut simplement plus se connecter. */
 	@RequestMapping(value = "/desactiverCond")
 	public String desactiverCond(@RequestParam("id") int id, HttpSession session, RedirectAttributes flash) {
-		return changerEtatConducteur(id, "desactiver", "Le compte de %s a été désactivé.", session, flash);
+		return changerEtatConducteur(id, "desactiver", "Compte désactivé : %s.", session, flash);
 	}
 
 	private String changerEtatConducteur(int id, String etat, String message, HttpSession session,
@@ -164,7 +164,7 @@ public class AdministrateurController {
 		Conducteur c = conmetier.getConducteurById(id);
 		if (c != null) {
 			conmetier.deleteConducteur(id);
-			flash.addFlashAttribute("succes", "Le compte de " + nomComplet(c) + " a été supprimé.");
+			flash.addFlashAttribute("succes", "Compte supprimé : " + nomComplet(c) + ".");
 		}
 		return "redirect:/CompteConducteur.html";
 	}
@@ -203,7 +203,7 @@ public class AdministrateurController {
 		}
 		Formulaires.copierProfil(cond, cond2);
 		conmetier.updateConducteur(cond2);
-		flash.addFlashAttribute("succes", "Le compte de " + nomComplet(cond2) + " a été modifié.");
+		flash.addFlashAttribute("succes", "Compte modifié : " + nomComplet(cond2) + ".");
 		return "redirect:/CompteConducteur.html";
 	}
 
@@ -220,12 +220,12 @@ public class AdministrateurController {
 
 	@RequestMapping(value = "/validerVoy")
 	public String validerVoy(@RequestParam("id") int id, HttpSession session, RedirectAttributes flash) {
-		return changerEtatVoyageur(id, "valider", "Le compte de %s a été validé.", session, flash);
+		return changerEtatVoyageur(id, "valider", "Compte validé : %s.", session, flash);
 	}
 
 	@RequestMapping(value = "/desactiverVoy")
 	public String desactiverVoy(@RequestParam("id") int id, HttpSession session, RedirectAttributes flash) {
-		return changerEtatVoyageur(id, "desactiver", "Le compte de %s a été désactivé.", session, flash);
+		return changerEtatVoyageur(id, "desactiver", "Compte désactivé : %s.", session, flash);
 	}
 
 	private String changerEtatVoyageur(int id, String etat, String message, HttpSession session,
@@ -250,7 +250,7 @@ public class AdministrateurController {
 		Voyageur v = voimetier.getVoyageurById(id);
 		if (v != null) {
 			voimetier.deleteVoyageur(id);
-			flash.addFlashAttribute("succes", "Le compte de " + nomComplet(v) + " a été supprimé.");
+			flash.addFlashAttribute("succes", "Compte supprimé : " + nomComplet(v) + ".");
 		}
 		return "redirect:/CompteVoyageur.html";
 	}
@@ -289,7 +289,7 @@ public class AdministrateurController {
 		}
 		Formulaires.copierProfil(voy, voy2);
 		voimetier.updateVoyageur(voy2);
-		flash.addFlashAttribute("succes", "Le compte de " + nomComplet(voy2) + " a été modifié.");
+		flash.addFlashAttribute("succes", "Compte modifié : " + nomComplet(voy2) + ".");
 		return "redirect:/CompteVoyageur.html";
 	}
 

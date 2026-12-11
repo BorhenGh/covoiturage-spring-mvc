@@ -225,8 +225,8 @@ public class ConducteurController {
 		Reservation r = remetier.getReservationById(id);
 		if (r != null && estAMoi(r.getTrajet(), c)) {
 			remetier.accepterReservation(id);
-			flash.addFlashAttribute("succes", "La demande de " + r.getVoyageur().getPrenom() + " "
-					+ r.getVoyageur().getNom() + " a été acceptée.");
+			flash.addFlashAttribute("succes", "Demande acceptée : " + r.getVoyageur().getPrenom() + " "
+					+ r.getVoyageur().getNom() + ", " + r.getTrajet().getTitre() + ".");
 		}
 		return "redirect:/Gdemande.html";
 	}
@@ -240,8 +240,8 @@ public class ConducteurController {
 		Reservation r = remetier.getReservationById(id);
 		if (r != null && estAMoi(r.getTrajet(), c)) {
 			remetier.refuserReservation(id);
-			flash.addFlashAttribute("succes", "La demande de " + r.getVoyageur().getPrenom() + " "
-					+ r.getVoyageur().getNom() + " a été refusée : la place est de nouveau libre.");
+			flash.addFlashAttribute("succes", "Demande refusée : " + r.getVoyageur().getPrenom() + " "
+					+ r.getVoyageur().getNom() + ", " + r.getTrajet().getTitre() + ". La place est de nouveau libre.");
 		}
 		return "redirect:/Gdemande.html";
 	}

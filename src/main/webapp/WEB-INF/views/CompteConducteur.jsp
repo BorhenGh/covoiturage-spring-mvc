@@ -43,9 +43,9 @@
                                         </c:if>
                                         <a class="btn btn-default btn-xs" href="modifierCond.html?id=${u.id}" title="Modifier"><i class="fa fa-pencil"></i><span class="sr-only">Modifier</span></a>
                                         <c:if test="${u.etat == 'valider'}">
-                                            <a class="btn btn-warning btn-xs" href="desactiverCond.html?id=${u.id}" data-confirm="Désactiver le compte de ${nomU} ? Il ne pourra plus se connecter et ses trajets ne seront plus proposés. Vous pourrez le réactiver." data-confirm-bouton="Désactiver" data-confirm-classe="btn-warning" title="Désactiver"><i class="fa fa-ban"></i><span class="sr-only">Désactiver</span></a>
+                                            <a class="btn btn-warning btn-xs" href="desactiverCond.html?id=${u.id}" data-confirm="Désactiver le compte conducteur ${nomU} ? La connexion sera bloquée et ses trajets ne seront plus proposés. Vous pourrez réactiver le compte." data-confirm-bouton="Désactiver" data-confirm-classe="btn-warning" title="Désactiver"><i class="fa fa-ban"></i><span class="sr-only">Désactiver</span></a>
                                         </c:if>
-                                        <a class="btn btn-danger btn-xs" href="annulerCond.html?id=${u.id}" data-confirm="Supprimer définitivement le compte de ${nomU} ? Ses trajets et les réservations associées seront aussi supprimés." data-confirm-bouton="Supprimer" title="Supprimer"><i class="fa fa-trash-o"></i><span class="sr-only">Supprimer</span></a>
+                                        <a class="btn btn-danger btn-xs" href="annulerCond.html?id=${u.id}" data-confirm="Supprimer définitivement le compte conducteur ${nomU} ? Ses trajets et les réservations associées seront aussi supprimés." data-confirm-bouton="Supprimer" title="Supprimer"><i class="fa fa-trash-o"></i><span class="sr-only">Supprimer</span></a>
                                     </td>
                                 </tr>
                                 </c:forEach>

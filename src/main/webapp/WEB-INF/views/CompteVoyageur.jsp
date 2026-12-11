@@ -43,9 +43,9 @@
                                         </c:if>
                                         <a class="btn btn-default btn-xs" href="modifierVoy.html?id=${u.id}" title="Modifier"><i class="fa fa-pencil"></i><span class="sr-only">Modifier</span></a>
                                         <c:if test="${u.etat == 'valider'}">
-                                            <a class="btn btn-warning btn-xs" href="desactiverVoy.html?id=${u.id}" data-confirm="Désactiver le compte de ${nomU} ? Il ne pourra plus se connecter. Vous pourrez le réactiver." data-confirm-bouton="Désactiver" data-confirm-classe="btn-warning" title="Désactiver"><i class="fa fa-ban"></i><span class="sr-only">Désactiver</span></a>
+                                            <a class="btn btn-warning btn-xs" href="desactiverVoy.html?id=${u.id}" data-confirm="Désactiver le compte voyageur ${nomU} ? La connexion sera bloquée. Vous pourrez réactiver le compte." data-confirm-bouton="Désactiver" data-confirm-classe="btn-warning" title="Désactiver"><i class="fa fa-ban"></i><span class="sr-only">Désactiver</span></a>
                                         </c:if>
-                                        <a class="btn btn-danger btn-xs" href="annulerVoy.html?id=${u.id}" data-confirm="Supprimer définitivement le compte de ${nomU} ? Ses réservations seront annulées et les places rendues aux conducteurs." data-confirm-bouton="Supprimer" title="Supprimer"><i class="fa fa-trash-o"></i><span class="sr-only">Supprimer</span></a>
+                                        <a class="btn btn-danger btn-xs" href="annulerVoy.html?id=${u.id}" data-confirm="Supprimer définitivement le compte voyageur ${nomU} ? Ses réservations seront annulées et les places rendues aux conducteurs." data-confirm-bouton="Supprimer" title="Supprimer"><i class="fa fa-trash-o"></i><span class="sr-only">Supprimer</span></a>
                                     </td>
                                 </tr>
                                 </c:forEach>

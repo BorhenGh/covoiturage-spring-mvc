@@ -699,7 +699,7 @@
         var etats = { valider: 'label-success">Validé', nouveau: 'label-warning">En attente', desactiver: 'label-default">Désactivé' };
 
         var comptesDemo = '<div class="panel panel-default comptes-demo">' +
-            '<div class="panel-heading"><i class="fa fa-users"></i> ' + (role === 'admin' ? 'Compte de démonstration' : 'Comptes de démonstration') + ' (fictifs)</div>' +
+            '<div class="panel-heading"><i class="fa fa-users"></i> ' + (role === 'admin' ? 'Compte de démonstration (fictif)' : 'Comptes de démonstration (fictifs)') + '</div>' +
             '<div class="list-group">' +
             $.map(liste, function (x) {
                 var actif = defaut && x.id === defaut.id;
@@ -815,11 +815,11 @@
                     actions += boutonIcone('btn-default', 'fa-pencil', 'Modifier', 'href="' + (cond ? 'modifierCond' : 'modifierVoy') + '.html?id=' + x.id + '"');
                     if (x.etat === 'valider') {
                         actions += boutonIcone('btn-warning', 'fa-ban', 'Désactiver', 'href="#" data-action="desactiverCompte"' + id +
-                            confirmation('Désactiver le compte de ' + nom + ' ? Il ne pourra plus se connecter' +
-                                (cond ? ' et ses trajets ne seront plus proposés' : '') + '. Vous pourrez le réactiver.', 'Désactiver', 'btn-warning'));
+                            confirmation('Désactiver le compte ' + role + ' ' + nom + ' ? La connexion sera bloquée' +
+                                (cond ? ' et ses trajets ne seront plus proposés' : '') + '. Vous pourrez réactiver le compte.', 'Désactiver', 'btn-warning'));
                     }
                     actions += boutonIcone('btn-danger', 'fa-trash-o', 'Supprimer', 'href="#" data-action="supprimerCompte"' + id +
-                        confirmation('Supprimer définitivement le compte de ' + nom + ' ? ' +
+                        confirmation('Supprimer définitivement le compte ' + role + ' ' + nom + ' ? ' +
                             (cond ? 'Ses trajets et les réservations associées seront aussi supprimés.' :
                                 'Ses réservations seront annulées et les places rendues aux conducteurs.'), 'Supprimer'));
                     return '<tr><td class="cellule-personne">' + avatar(x, cond ? '' : 'avatar-bleu') +
@@ -842,7 +842,7 @@
         }
         return layoutAdmin(cond ? 'Modifier un conducteur' : 'Modifier un voyageur', cond ? 'conducteurs' : 'voyageurs',
             '<div class="row"><div class="col-lg-9">' +
-            panneau('fa-pencil', 'Compte de ' + e(nomComplet(x)), null,
+            panneau('fa-pencil', 'Compte ' + role + ' : ' + e(nomComplet(x)), null,
                 '<div class="panel-body"><form method="post" class="js-valider" data-formulaire="modifierCompte" data-id="' + x.id + '">' +
                 champsUtilisateur(x, false) + piedFormulaire('Enregistrer', retour) + '</form></div>') +
             '</div></div>');
@@ -1004,7 +1004,7 @@
                     if (r.etat === 'en attente') {
                         actions = bouton('btn-success', 'fa-check', 'Accepter', 'href="#" data-action="accepterDemande" data-id="' + r.id + '"') +
                             bouton('btn-danger', 'fa-times', 'Refuser', 'href="#" data-action="refuserDemande" data-id="' + r.id + '"' +
-                                confirmation('Refuser la demande de ' + nom + ' ? La place sera de nouveau proposée aux voyageurs.', 'Refuser'));
+                                confirmation('Refuser la demande de réservation (' + nom + ', ' + t.titre + ') ? La place sera de nouveau proposée aux voyageurs.', 'Refuser'));
                     } else {
                         actions = '<span class="text-muted">Réponse envoyée</span>';
                     }
@@ -1208,7 +1208,7 @@
             }
             copierProfil(v, x);
             sauver();
-            flash('succes', 'Le compte de ' + nomComplet(x) + ' a été modifié.');
+            flash('succes', 'Compte modifié : ' + nomComplet(x) + '.');
             aller(x.role === 'conducteur' ? 'CompteConducteur.html' : 'CompteVoyageur.html');
         },
 
@@ -1308,7 +1308,7 @@
         if (x) {
             x.etat = etat;
             sauver();
-            flash('succes', 'Le compte de ' + nomComplet(x) + ' a été ' + verbe + '.');
+            flash('succes', 'Compte ' + verbe + ' : ' + nomComplet(x) + '.');
         }
         aller(x && x.role === 'voyageur' ? 'CompteVoyageur.html' : 'CompteConducteur.html');
     }
@@ -1383,7 +1383,7 @@
                 ecrire(CLE_SESSION, S);
             }
             sauver();
-            flash('succes', 'Le compte de ' + nomComplet(x) + ' a été supprimé.');
+            flash('succes', 'Compte supprimé : ' + nomComplet(x) + '.');
             aller(x.role === 'conducteur' ? 'CompteConducteur.html' : 'CompteVoyageur.html');
         },
 
@@ -1411,7 +1411,7 @@
             if (r && t && t.conducteur === moi.id && r.etat === 'en attente') {
                 r.etat = 'acceptee';
                 sauver();
-                flash('succes', 'La demande de ' + nomComplet(utilisateur(r.voyageur)) + ' a été acceptée.');
+                flash('succes', 'Demande acceptée : ' + nomComplet(utilisateur(r.voyageur)) + ', ' + t.titre + '.');
             }
             aller('Gdemande.html');
         },
@@ -1422,7 +1422,7 @@
                 rendrePlace(r);
                 r.etat = 'refusee';
                 sauver();
-                flash('succes', 'La demande de ' + nomComplet(utilisateur(r.voyageur)) + ' a été refusée : la place est de nouveau libre.');
+                flash('succes', 'Demande refusée : ' + nomComplet(utilisateur(r.voyageur)) + ', ' + t.titre + '. La place est de nouveau libre.');
             }
             aller('Gdemande.html');
         },

@@ -7,7 +7,7 @@
         <div class="row">
             <div class="col-lg-9">
                 <div class="panel panel-default">
-                    <div class="panel-heading"><i class="fa fa-pencil"></i> Compte de <c:out value="${utilisateur.prenom} ${utilisateur.nom}" /></div>
+                    <div class="panel-heading"><i class="fa fa-pencil"></i> Compte conducteur : <c:out value="${utilisateur.prenom} ${utilisateur.nom}" /></div>
                     <div class="panel-body">
                         <form action="updateCond.html" method="post" class="js-valider">
                             <input type="hidden" name="id" value="${utilisateur.id}">
