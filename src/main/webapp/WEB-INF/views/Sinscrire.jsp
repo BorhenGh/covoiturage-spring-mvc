@@ -1,127 +1,27 @@
-
-<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
-    pageEncoding="ISO-8859-1"%>
-<%@taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
-<%@taglib uri="http://www.springframework.org/tags/form" prefix="f"%><html>
-<html xmlns="http://www.w3.org/1999/xhtml">
-<head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
-    <meta name="description" content="" />
-    <meta name="author" content="" />
-    <!--[if IE]>
-        <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-        <![endif]-->
-    <title>Formulaire Conducteur</title>
-    <!-- BOOTSTRAP CORE STYLE  -->
-    <link href="resources/t2/assets/css/bootstrap.css" rel="stylesheet" />
-    <!-- FONT AWESOME ICONS  -->
-    <link href="resources/t2/assets/css/font-awesome.css" rel="stylesheet" />
-    <!-- CUSTOM STYLE  -->
-    <link href="resources/t2/assets/css/style.css" rel="stylesheet" />
-     <!-- HTML5 Shiv and Respond.js for IE8 support of HTML5 elements and media queries -->
-    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
-    <!--[if lt IE 9]>
-        <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
-        <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
-    <![endif]-->
-</head>
-<body>
-    <header>
-       
-       
-    </header>
-    <!-- HEADER END-->
-    <div class="navbar navbar-inverse set-radius-zero">
-        <div class="container">
-            <div class="navbar-header">
-              
-               
-
-            </div>
-
-            <div class="left-div">
-                <div class="user-settings-wrapper">
-                    <ul class="nav">
-
-                        <li class="dropdown">
-                       
-                         
-                            <div class="dropdown-menu dropdown-settings">
-                                <div class="media">
-                                    <a class="media-left" href="#">
-                                        <img src="resources/t2/assets/img/64-64.jpg" alt="" class="img-rounded" />
-                                    </a>
-                                    <div class="media-body">
-                                        <h4 class="media-heading">Jhon Deo Alex </h4>
-                                        <h5>Developer & Designer</h5>
-
-                                    </div>
-                                </div>
-                                <hr />
-                                <h5><strong>Personal Bio : </strong></h5>
-                                Anim pariatur cliche reprehen derit.
-                                <hr />
-                                <a href="#" class="btn btn-info btn-sm">Full Profile</a>&nbsp; <a href="login.html" class="btn btn-danger btn-sm">Logout</a>
-
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%-- Inscription d'un conducteur (role = conducteur) ou d'un voyageur (role = voyageur) --%>
+<c:set var="titrePage" value="${role == 'voyageur' ? 'Inscription voyageur' : 'Inscription conducteur'}" />
+<c:set var="espace" value="${role}" />
+<c:set var="inscription" value="${true}" />
+<%@ include file="inc/public-haut.jspf" %>
+        <div class="row">
+            <div class="col-md-10 col-md-offset-1 col-lg-8 col-lg-offset-2">
+                <h1 class="page-head-line"><c:out value="${titrePage}" /></h1>
+                <div class="panel panel-default">
+                    <div class="panel-heading"><i class="fa fa-user-plus"></i> Créer un compte <c:out value="${role}" /></div>
+                    <div class="panel-body">
+                        <p class="text-muted">Votre compte sera actif dès que l'administrateur l'aura validé. Les champs marqués d'un <span class="obligatoire text-danger">*</span> sont obligatoires.</p>
+                        <%@ include file="inc/alertes.jspf" %>
+                        <form action="${role == 'voyageur' ? 'inscrireV.html' : 'inscrireC.html'}" method="post" class="js-valider">
+                            <%@ include file="inc/champs-utilisateur.jspf" %>
+                            <div class="formulaire-pied">
+                                <button type="submit" class="btn btn-primary"><i class="fa fa-check"></i> Créer mon compte</button>
+                                <a class="btn btn-default" href="${role == 'voyageur' ? 'loginV.html' : 'loginC.html'}">J'ai déjà un compte</a>
                             </div>
-                        </li>
-
-
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- LOGO HEADER END-->
-    <section class="menu-section">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-12">
-                
-        </div>
-    </section>
-    <!-- MENU SECTION END-->
-    <div class="content-wrapper">
-        <div class="container">
-              <div class="row">
-                    <div class="col-md-12">
-                        <h1 class="page-head-line">Inscription </h1>
+                        </form>
                     </div>
                 </div>
-                <div class="row">
-                    <div class="col-md-6">
-                        <div class="panel panel-default">
-                        <div class="panel-heading">
-                          Formulaire:
-                        </div>
-                        <div class="panel-body">
-                       <form>
-                       <div class="form-group">
-    <label for="exampleInputEmail1">Nom:</label>
-    <input type="email" class="form-control" id="exampleInputEmail1" placeholder="Entrer votre nom" />
-     <label for="exampleInputEmail1">Prenom:</label>
-    <input type="email" class="form-control" id="exampleInputEmail1" placeholder="Entrer votre prenom" />
-  </div>
-  <div class="form-group">
-    <label for="exampleInputEmail1">Email address:</label>
-    <input type="email" class="form-control" id="exampleInputEmail1" placeholder="exple:xxxxxx@mail.com " />
-  </div>
-  <div class="form-group">
-    <label for="exampleInputPassword1">Login:</label>
-    <input type="password" class="form-control" id="exampleInputPassword1" placeholder="Entrer votre login" />
-  </div>
-  <div class="form-group">
-    <label for="exampleInputPassword1">Password:</label>
-    <input type="password" class="form-control" id="exampleInputPassword1" placeholder="Entrer votre mots de passe" />
-  </div>
-   <button class="btn btn-lg btn-success btn-small">S'inscrire</button>
-
-    <!-- FOOTER SECTION END-->
-    <!-- JAVASCRIPT AT THE BOTTOM TO REDUCE THE LOADING TIME  -->
-    <!-- CORE JQUERY SCRIPTS -->
-    <script src="resources/t2/assets/js/jquery-1.11.1.js"></script>
-    <!-- BOOTSTRAP SCRIPTS  -->
-    <script src="resources/t2/assets/js/bootstrap.js"></script>
-</body>
-</html>
+            </div>
+        </div>
+<%@ include file="inc/public-bas.jspf" %>

@@ -1,0 +1,7 @@
+<%@ page pageEncoding="UTF-8" %>
+<%-- Statut d'une réservation (variable « r ») --%>
+<c:choose>
+    <c:when test="${r.etat == 'acceptee'}"><span class="hidden">2</span><span class="label label-success">Acceptée</span></c:when>
+    <c:when test="${r.etat == 'refusee'}"><span class="hidden">3</span><span class="label label-danger">Refusée</span></c:when>
+    <c:otherwise><span class="hidden">1</span><span class="label label-warning">En attente</span></c:otherwise>
+</c:choose>

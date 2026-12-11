@@ -1,409 +1,57 @@
-<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
-    pageEncoding="ISO-8859-1"%>
-<%@taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
-<%@taglib uri="http://www.springframework.org/tags/form" prefix="f"%><html>
-
-<html>
-
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Liste Trajets Publier</title>
-    <!-- Core CSS - Include with every page -->
-    <link href="resources/assets/plugins/bootstrap/bootstrap.css" rel="stylesheet" />
-    <link href="resources/assets/font-awesome/css/font-awesome.css" rel="stylesheet" />
-    <link href="resources/assets/plugins/pace/pace-theme-big-counter.css" rel="stylesheet" />
-  <link href="resources/assets/css/style.css" rel="stylesheet" />
-      <link href="resources/assets/css/main-style.css" rel="stylesheet" />
-
-    <!-- Page-Level CSS -->
-    <link href="resources/assets/plugins/dataTables/dataTables.bootstrap.css" rel="stylesheet" />
-
-</head>
-
-<body>
-    <!--  wrapper -->
-   <div id="wrapper">
-        <!-- navbar top -->
-        <nav class="navbar navbar-default navbar-fixed-top" role="navigation" id="navbar">
-            <!-- navbar-header -->
-            <div class="navbar-header">
-                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".sidebar-collapse">
-                    <span class="sr-only">Toggle navigation</span>
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                </button>
-                <a class="navbar-brand" href="index.html">
-                    <img src="resources/assets/img/logo.png" alt="" />
-                </a>
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
+<c:set var="titrePage" value="Trajets publiés" />
+<c:set var="menu" value="trajets" />
+<%@ include file="inc/admin-haut.jspf" %>
+        <p class="page-sous-titre">Un trajet n'est proposé aux voyageurs qu'après sa validation.</p>
+        <div class="panel panel-default">
+            <div class="panel-heading"><i class="fa fa-road"></i> Tous les trajets <span class="badge">${fn:length(listT)}</span></div>
+            <div class="panel-body">
+                <c:choose>
+                    <c:when test="${empty listT}">
+                        <div class="etat-vide"><i class="fa fa-road"></i><p>Aucun trajet publié pour le moment.</p></div>
+                    </c:when>
+                    <c:otherwise>
+                        <table class="table table-striped table-bordered table-hover js-datatable" data-tri-colonne="6">
+                            <thead>
+                                <tr>
+                                    <th>Trajet</th>
+                                    <th>Conducteur</th>
+                                    <th>Départ</th>
+                                    <th>Rendez-vous</th>
+                                    <th>Distance</th>
+                                    <th>Places libres</th>
+                                    <th>Statut</th>
+                                    <th class="no-sort">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <c:forEach items="${listT}" var="tr">
+                                <c:set var="routeTr"><c:out value="${tr.lieu_depart} → ${tr.lieu_arrivee}" /></c:set>
+                                <tr>
+                                    <td class="trajet-ligne"><c:out value="${tr.lieu_depart}" /> <i class="fa fa-long-arrow-right"></i> <c:out value="${tr.lieu_arrivee}" /></td>
+                                    <td><c:out value="${tr.conducteur.prenom} ${tr.conducteur.nom}" /></td>
+                                    <td class="date-cellule"><span class="hidden"><fmt:formatDate value="${tr.date_depart}" pattern="yyyy-MM-dd" /></span><fmt:formatDate value="${tr.date_depart}" pattern="dd/MM/yyyy" /></td>
+                                    <td><c:out value="${tr.lieu}" /></td>
+                                    <td>${tr.distance} km</td>
+                                    <td>${tr.nb_places}</td>
+                                    <td><span class="hidden">${tr.etat == 'accepter' ? 2 : (tr.etat == 'annuler' ? 3 : 1)}</span><%@ include file="inc/etiquette-trajet.jspf" %></td>
+                                    <td class="actions">
+                                        <c:if test="${tr.etat != 'accepter'}">
+                                            <a class="btn btn-success btn-xs" href="validerTr.html?id=${tr.id}"><i class="fa fa-check"></i> Valider</a>
+                                        </c:if>
+                                        <c:if test="${tr.etat != 'annuler'}">
+                                            <a class="btn btn-danger btn-xs" href="annulerTr.html?id=${tr.id}" data-confirm="Annuler le trajet ${routeTr} ? Il ne sera plus proposé aux voyageurs." data-confirm-bouton="Annuler le trajet"><i class="fa fa-ban"></i> Annuler</a>
+                                        </c:if>
+                                    </td>
+                                </tr>
+                                </c:forEach>
+                            </tbody>
+                        </table>
+                    </c:otherwise>
+                </c:choose>
             </div>
-            <!-- end navbar-header -->
-            <!-- navbar-top-links -->
-            <ul class="nav navbar-top-links navbar-right">
-                <!-- main dropdown -->
-                <li class="dropdown">
-                   
-                    <!-- dropdown-messages -->
-                    <ul class="dropdown-menu dropdown-messages">
-                        <li>
-                            <a href="#">
-                                <div>
-                                    <strong><span class=" label label-danger">Andrew Smith</span></strong>
-                                    <span class="pull-right text-muted">
-                                        <em>Yesterday</em>
-                                    </span>
-                                </div>
-                                <div>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque eleifend...</div>
-                            </a>
-                        </li>
-                        <li class="divider"></li>
-                        <li>
-                            <a href="#">
-                                <div>
-                                    <strong><span class=" label label-info">Jonney Depp</span></strong>
-                                    <span class="pull-right text-muted">
-                                        <em>Yesterday</em>
-                                    </span>
-                                </div>
-                                <div>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque eleifend...</div>
-                            </a>
-                        </li>
-                        <li class="divider"></li>
-                        <li>
-                            <a href="#">
-                                <div>
-                                    <strong><span class=" label label-success">Jonney Depp</span></strong>
-                                    <span class="pull-right text-muted">
-                                        <em>Yesterday</em>
-                                    </span>
-                                </div>
-                                <div>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque eleifend...</div>
-                            </a>
-                        </li>
-                        <li class="divider"></li>
-                        <li>
-                            <a class="text-center" href="#">
-                                <strong>Read All Messages</strong>
-                                <i class="fa fa-angle-right"></i>
-                            </a>
-                        </li>
-                    </ul>
-                    <!-- end dropdown-messages -->
-                </li>
-
-                <li class="dropdown">
-                  
-                    <!-- dropdown tasks -->
-                    <ul class="dropdown-menu dropdown-tasks">
-                        <li>
-                            <a href="#">
-                                <div>
-                                    <p>
-                                        <strong>Task 1</strong>
-                                        <span class="pull-right text-muted">40% Complete</span>
-                                    </p>
-                                    <div class="progress progress-striped active">
-                                        <div class="progress-bar progress-bar-success" role="progressbar" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100" style="width: 40%">
-                                            <span class="sr-only">40% Complete (success)</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </a>
-                        </li>
-                        <li class="divider"></li>
-                        <li>
-                            <a href="#">
-                                <div>
-                                    <p>
-                                        <strong>Task 2</strong>
-                                        <span class="pull-right text-muted">20% Complete</span>
-                                    </p>
-                                    <div class="progress progress-striped active">
-                                        <div class="progress-bar progress-bar-info" role="progressbar" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100" style="width: 20%">
-                                            <span class="sr-only">20% Complete</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </a>
-                        </li>
-                        <li class="divider"></li>
-                        <li>
-                            <a href="#">
-                                <div>
-                                    <p>
-                                        <strong>Task 3</strong>
-                                        <span class="pull-right text-muted">60% Complete</span>
-                                    </p>
-                                    <div class="progress progress-striped active">
-                                        <div class="progress-bar progress-bar-warning" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="width: 60%">
-                                            <span class="sr-only">60% Complete (warning)</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </a>
-                        </li>
-                        <li class="divider"></li>
-                        <li>
-                            <a href="#">
-                                <div>
-                                    <p>
-                                        <strong>Task 4</strong>
-                                        <span class="pull-right text-muted">80% Complete</span>
-                                    </p>
-                                    <div class="progress progress-striped active">
-                                        <div class="progress-bar progress-bar-danger" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" style="width: 80%">
-                                            <span class="sr-only">80% Complete (danger)</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </a>
-                        </li>
-                        <li class="divider"></li>
-                        <li>
-                            <a class="text-center" href="#">
-                                <strong>See All Tasks</strong>
-                                <i class="fa fa-angle-right"></i>
-                            </a>
-                        </li>
-                    </ul>
-                    <!-- end dropdown-tasks -->
-                </li>
-
-                <li class="dropdown">
-                   
-                    <!-- dropdown alerts-->
-                    <ul class="dropdown-menu dropdown-alerts">
-                        <li>
-                            <a href="#">
-                                <div>
-                                    <i class="fa fa-comment fa-fw"></i>New Comment
-                                    <span class="pull-right text-muted small">4 minutes ago</span>
-                                </div>
-                            </a>
-                        </li>
-                        <li class="divider"></li>
-                        <li>
-                            <a href="#">
-                                <div>
-                                    <i class="fa fa-twitter fa-fw"></i>3 New Followers
-                                    <span class="pull-right text-muted small">12 minutes ago</span>
-                                </div>
-                            </a>
-                        </li>
-                        <li class="divider"></li>
-                        <li>
-                            <a href="#">
-                                <div>
-                                    <i class="fa fa-envelope fa-fw"></i>Message Sent
-                                    <span class="pull-right text-muted small">4 minutes ago</span>
-                                </div>
-                            </a>
-                        </li>
-                        <li class="divider"></li>
-                        <li>
-                            <a href="#">
-                                <div>
-                                    <i class="fa fa-tasks fa-fw"></i>New Task
-                                    <span class="pull-right text-muted small">4 minutes ago</span>
-                                </div>
-                            </a>
-                        </li>
-                        <li class="divider"></li>
-                        <li>
-                            <a href="#">
-                                <div>
-                                    <i class="fa fa-upload fa-fw"></i>Server Rebooted
-                                    <span class="pull-right text-muted small">4 minutes ago</span>
-                                </div>
-                            </a>
-                        </li>
-                        <li class="divider"></li>
-                        <li>
-                            <a class="text-center" href="#">
-                                <strong>See All Alerts</strong>
-                                <i class="fa fa-angle-right"></i>
-                            </a>
-                        </li>
-                    </ul>
-                    <!-- end dropdown-alerts -->
-                </li>
-
-                <li class="dropdown">
-                    <a class="dropdown-toggle" data-toggle="dropdown" href="#">
-                        <i class="fa fa-user fa-3x"></i>
-                    </a>
-                    <!-- dropdown user-->
-                    <ul class="dropdown-menu dropdown-user">
-                        <li><a href="modifierProfilea.html"><i class="fa fa-user fa-fw"></i>Modifier profile</a>
-                        </li>
-                      
-                        <li class="divider"></li>
-                        <li><a href="sedeconnecter.html"><i class="fa fa-sign-out fa-fw"></i>Logout</a>
-                        </li>
-                    </ul>
-                    <!-- end dropdown-user -->
-                </li>
-                <!-- end main dropdown -->
-            </ul>
-            <!-- end navbar-top-links -->
-
-        </nav>
-        <!-- end navbar top -->
-
-        <!-- navbar side -->
-        <nav class="navbar-default navbar-static-side" role="navigation">
-            <!-- sidebar-collapse -->
-            <div class="sidebar-collapse">
-                <!-- side-menu -->
-                <ul class="nav" id="side-menu">
-                    <li>
-                        <!-- user image section-->
-                        <div class="user-section">
-                            <div class="user-section-inner">
-                                <img src="resources/assets/img/user.jpg" alt="">
-                            </div>
-                            <div class="user-info">
-                                <div>Administrateur</strong></div>
-                                <div class="user-text-online">
-                                    <span class="user-circle-online btn btn-success btn-circle "></span>&nbsp;En ligne
-                                </div>
-                            </div>
-                        </div>
-                        <!--end user image section-->
-                    </li>
-                    <li class="sidebar-search">
-                        <!-- search section-->
-                        <div class="input-group custom-search-form">
-                            <input type="text" class="form-control" placeholder="Rechercher...">
-                            <span class="input-group-btn">
-                                <button class="btn btn-default" type="button">
-                                    <i class="fa fa-search"></i>
-                                </button>
-                            </span>
-                        </div>
-                        <!--end search section-->
-                    </li>
-                    <li class="selected">
-                        <a href="index.html"><i class="fa fa-dashboard fa-fw"></i>Dashboard</a>
-                    </li>
-                    <li>
-                        <a href="#"><i class="fa fa-bar-chart-o fa-fw"></i> G�rer compte <span class="fa arrow"></span></a>
-                        <ul class="nav nav-second-level">
-                            <li>
-                                <a href="CompteConducteur.html">Compte 	Conducteur</a>
-                            </li>
-                            <li>
-                                <a href="CompteVoyageur.html">Compte Voyageur</a>
-                            </li>
-                        </ul>
-                        <!-- second-level-items -->
-                    </li>
-                     <li>
-                        <a href="trajetsPublier.html"><i class="fa fa-flask fa-fw"></i>Gerer les trajets publi�s</a>
-                    </li>
-                    
-                        </ul>
-                        <!-- second-level-items -->
-                 
-                    
-                <!-- end side-menu -->
-            </div>
-            <!-- end sidebar-collapse -->
-        </nav>
-        <!-- end navbar side -->
-        <!--  page-wrapper -->
-        <div id="page-wrapper">
-
-            
-            <div class="row">
-                 <!--  page header -->
-                <div class="col-lg-12">
-                    <h1 class="page-header">Liste Trajets Publier</h1>
-                </div>
-                 <!-- end  page header -->
-            </div>
-            <div class="row">
-                <div class="col-lg-12">
-                    <!-- Advanced Tables -->
-                    <div class="panel panel-default">
-                        <div class="panel-heading">
-                             Listes des comptes
-                        </div>
-                        <div class="panel-body">
-                            <div class="table-responsive">
-                                <table class="table table-striped table-bordered table-hover" id="dataTables-example">
-                                    <thead>
-                                        <tr>
-                                        <th>id</th>
-                                            <th>date_depart</th>
-                                            <th>date_arrivee</th>
-                                            <th>distance</th>
-                                            <th>titre</th>
-                                            <th>lieu</th>
-                                             <th>lieu_depart</th>
-                                                <th>lieu_arrivee</th>
-                                                  <th> desc_trajet</th>
-                                                  <th> etat</th>
-                                                  <th> action</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                    <c:forEach  items="${listT }" var="tr" >
-                                    
-                                        <tr class="odd gradeX">
-                                            
-                                            <td class="center">${tr.id }</td>
-                                            <td class="center">${tr.date_depart }</td>
-                                            <td class="center">${tr.date_arrivee }</td>
-                                            <td class="center">${tr.distance }</td>
-                                            <td class="center">${tr.titre }</td>
-                                            <td class="center">${tr.lieu}</td>
-                                            <td class="center">${tr.lieu_depart}</td>
-                                            <td class="center">${tr.lieu_arrivee }</td>
-                                             <td class="center">${tr.desc_trajet }</td>
-                                               <td class="center">${tr.etat }</td>
-                                              <td class="center">
-                                               
-                                              <a type="button" href="validerTr.html?id=${tr.id }" class="btn btn-success">valider</a>
-                                              <a type="button"href="annulerTr.html?id=${tr.id }" class="btn btn-danger">Annuler</a>
-                                                  
-                                              </td>
-                                        </tr>
-                                      </c:forEach>
-                                        
-                                    </tbody>
-                                </table>
-                            </div>
-                            
-                        </div>
-                    </div>
-                    <!--End Advanced Tables -->
-                </div>
-            </div>
-           
-                 
         </div>
-        <!-- end page-wrapper -->
-
-    </div>
-    <!-- end wrapper -->
-
-    <!-- Core Scripts - Include with every page -->
-    <script src="resources/assets/plugins/jquery-1.10.2.js"></script>
-    <script src="resources/assets/plugins/bootstrap/bootstrap.min.js"></script>
-    <script src="resources/assets/plugins/metisMenu/jquery.metisMenu.js"></script>
-    <script src="resources/assets/plugins/pace/pace.js"></script>
-    <script src="resources/assets/scripts/siminta.js"></script>
-    <!-- Page-Level Plugin Scripts-->
-    <script src="resources/assets/plugins/dataTables/jquery.dataTables.js"></script>
-    <script src="resources/assets/plugins/dataTables/dataTables.bootstrap.js"></script>
-    <script>
-        $(document).ready(function () {
-            $('#dataTables-example').dataTable();
-        });
-    </script>
-
-</body>
-
-</html>
+<%@ include file="inc/admin-bas.jspf" %>

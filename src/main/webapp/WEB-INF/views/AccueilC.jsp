@@ -1,110 +1,56 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<c:set var="titrePage" value="Espace conducteur" />
+<c:set var="espace" value="conducteur" />
+<c:set var="menu" value="accueil" />
+<%@ include file="inc/membre-haut.jspf" %>
+        <p class="page-sous-titre">Bonjour <c:out value="${conducConnecter.prenom}" />, voici où en sont vos trajets.</p>
 
-<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
-    pageEncoding="ISO-8859-1"%>
-<%@taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
-<%@taglib uri="http://www.springframework.org/tags/form" prefix="f"%><html>
-<html xmlns="http://www.w3.org/1999/xhtml">
-<head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
-    <meta name="description" content="" />
-    <meta name="author" content="" />
-    <!--[if IE]>
-        <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-        <![endif]-->
-    <title>Espace Conducteur</title>
-    <!-- BOOTSTRAP CORE STYLE  -->
-    <link href="resources/t2/assets/css/bootstrap.css" rel="stylesheet" />
-    <!-- FONT AWESOME ICONS  -->
-    <link href="resources/t2/assets//css/font-awesome.css" rel="stylesheet" />
-    <!-- CUSTOM STYLE  -->
-    <link href="resources/t2/assets//css/style.css" rel="stylesheet" />
-     <!-- HTML5 Shiv and Respond.js for IE8 support of HTML5 elements and media queries -->
-    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
-    <!--[if lt IE 9]>
-        <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
-        <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
-    <![endif]-->
-</head>
-<body>
-    <header>
-        <div class="container">
-           
+        <div class="row">
+            <div class="col-sm-6 col-md-3">
+                <div class="tuile">
+                    <i class="fa fa-road"></i>
+                    <div class="tuile-chiffre">${nbTrajets}</div>
+                    <div class="tuile-libelle">Trajets publiés</div>
+                    <a href="Gtrajet.html">Mes trajets <i class="fa fa-arrow-right"></i></a>
+                </div>
             </div>
-       
-    </header>
-    <!-- HEADER END-->
-    <div class="navbar navbar-inverse set-radius-zero">
-        <div class="container">
-            <div class="navbar-header">
-                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                </button>
-               
+            <div class="col-sm-6 col-md-3">
+                <div class="tuile tuile-bleu">
+                    <i class="fa fa-calendar"></i>
+                    <div class="tuile-chiffre">${nbTrajetsAVenir}</div>
+                    <div class="tuile-libelle">Trajets à venir</div>
+                    <a href="Gtrajet.html">Voir le détail <i class="fa fa-arrow-right"></i></a>
+                </div>
             </div>
-
-            <div class="left-div">
-                <div class="user-settings-wrapper">
-                    <ul class="nav">
-
-                        <li class="dropdown">
-                            <h1>Conducteur</h1>
-                                <span class="glyphicon glyphicon-user" style="font-size: 25px;"></span>
-                            </a>
-                            <div class="dropdown-menu dropdown-settings">
-                                <div class="media">
-                                    <a class="media-left" href="#">
-                                        <img src="resources/t2/resources/t2/resources/t2/resources/t2/resources/t2/assets//img/64-64.jpg" alt="" class="img-rounded" />
-                                    </a>
-                                    <div class="media-body">
-                                        
-                                    </div>
-                                </div>
-                                <hr />
-                          
-                                <a href="#" class="btn btn-info btn-sm">Full Profile</a>&nbsp; <a href="login.html" class="btn btn-danger btn-sm">Logout</a>
-
-                            </div>
-                        </li>
-
-
-                    </ul>
+            <div class="col-sm-6 col-md-3">
+                <div class="tuile tuile-nuit">
+                    <i class="fa fa-clock-o"></i>
+                    <div class="tuile-chiffre">${nbTrajetsAttente}</div>
+                    <div class="tuile-libelle">En attente de validation</div>
+                    <span class="text-muted small">Validation par l'administrateur</span>
+                </div>
+            </div>
+            <div class="col-sm-6 col-md-3">
+                <div class="tuile tuile-orange">
+                    <i class="fa fa-inbox"></i>
+                    <div class="tuile-chiffre">${nbDemandes}</div>
+                    <div class="tuile-libelle">Demandes à traiter</div>
+                    <a href="Gdemande.html">Répondre <i class="fa fa-arrow-right"></i></a>
                 </div>
             </div>
         </div>
-    </div>
-    <!-- LOGO HEADER END-->
-    <section class="menu-section">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-12">
-                    <div class="navbar-collapse collapse ">
-                        <ul id="menu-top" class="nav navbar-nav navbar-right">
-                          
-                            <li><a href="Gtrajet.html">Gestion de trajet</a></li>
-                            <li><a href="Gdemande.html">G�rer les demandes</a></li>
-                            <li><a href="Gmessage.html">G�rer les messages</a></li>
-                            
 
-                        </ul>
-                    </div>
+        <div class="panel panel-default">
+            <div class="panel-heading"><i class="fa fa-hand-o-right"></i> Que voulez-vous faire ?</div>
+            <div class="panel-body">
+                <div class="barre-actions">
+                    <a class="btn btn-primary" href="ajouterTr.html"><i class="fa fa-plus-circle"></i> Publier un trajet</a>
+                    <a class="btn btn-default" href="Gtrajet.html"><i class="fa fa-road"></i> Gérer mes trajets</a>
+                    <a class="btn btn-default" href="Gdemande.html"><i class="fa fa-inbox"></i> Voir les demandes</a>
+                    <a class="btn btn-default" href="modifierProfilC.html"><i class="fa fa-user"></i> Modifier mon profil</a>
                 </div>
-
+                <p class="text-muted"><i class="fa fa-info-circle"></i> Un trajet publié est proposé aux voyageurs dès que l'administrateur l'a validé. Chaque réservation retient une place ; vous acceptez ou refusez la demande.</p>
             </div>
         </div>
-    </section>
-    <!-- MENU SECTION END-->
-   
-    <!-- CONTENT-WRAPPER SECTION END-->
-    
-
-    <!-- FOOTER SECTION END-->
-    <!-- JAVASCRIPT AT THE BOTTOM TO REDUCE THE LOADING TIME  -->
-    <!-- CORE JQUERY SCRIPTS -->
-    <script src="resources/t2/assets//js/jquery-1.11.1.js"></script>
-    <!-- BOOTSTRAP SCRIPTS  -->
-    <script src="resources/t2/js/bootstrap.js"></script>
-</body>
-</html>
+<%@ include file="inc/membre-bas.jspf" %>

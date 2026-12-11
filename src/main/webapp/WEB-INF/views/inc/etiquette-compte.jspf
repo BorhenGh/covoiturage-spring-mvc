@@ -1,0 +1,7 @@
+<%@ page pageEncoding="UTF-8" %>
+<%-- Statut d'un compte (variable « u ») ; le texte caché sert au tri du tableau (en attente d'abord) --%>
+<c:choose>
+    <c:when test="${u.etat == 'valider'}"><span class="hidden">2</span><span class="label label-success">Validé</span></c:when>
+    <c:when test="${u.etat == 'desactiver'}"><span class="hidden">3</span><span class="label label-default">Désactivé</span></c:when>
+    <c:otherwise><span class="hidden">1</span><span class="label label-warning">En attente</span></c:otherwise>
+</c:choose>

@@ -1,0 +1,88 @@
+<%@ page pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
+<%-- Champs d'un compte (conducteur ou voyageur), avec les erreurs renvoyées par le serveur.
+     Variables : utilisateur, erreurs (map champ -> message), inscription (true : mot de passe obligatoire + confirmation). --%>
+<fieldset>
+    <legend>Identité</legend>
+    <div class="row">
+        <div class="col-sm-6">
+            <div class="form-group${not empty erreurs.prenom ? ' has-error' : ''}">
+                <label class="control-label" for="prenom">Prénom <span class="obligatoire">*</span></label>
+                <input type="text" class="form-control" id="prenom" name="prenom" value="<c:out value='${utilisateur.prenom}' />" required maxlength="60" autocomplete="given-name" data-erreur="Le prénom est obligatoire.">
+                <c:if test="${not empty erreurs.prenom}"><span class="help-block js-erreur"><c:out value="${erreurs.prenom}" /></span></c:if>
+            </div>
+        </div>
+        <div class="col-sm-6">
+            <div class="form-group${not empty erreurs.nom ? ' has-error' : ''}">
+                <label class="control-label" for="nom">Nom <span class="obligatoire">*</span></label>
+                <input type="text" class="form-control" id="nom" name="nom" value="<c:out value='${utilisateur.nom}' />" required maxlength="60" autocomplete="family-name" data-erreur="Le nom est obligatoire.">
+                <c:if test="${not empty erreurs.nom}"><span class="help-block js-erreur"><c:out value="${erreurs.nom}" /></span></c:if>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-4">
+            <div class="form-group${not empty erreurs.age ? ' has-error' : ''}">
+                <label class="control-label" for="age">Âge <span class="obligatoire">*</span></label>
+                <input type="number" class="form-control" id="age" name="age" value="${utilisateur.age > 0 ? utilisateur.age : ''}" required min="18" max="99" data-erreur="L'âge doit être compris entre 18 et 99 ans.">
+                <c:if test="${not empty erreurs.age}"><span class="help-block js-erreur"><c:out value="${erreurs.age}" /></span></c:if>
+            </div>
+        </div>
+        <div class="col-sm-4">
+            <div class="form-group${not empty erreurs.cin ? ' has-error' : ''}">
+                <label class="control-label" for="cin">N° de CIN <span class="obligatoire">*</span></label>
+                <input type="text" class="form-control" id="cin" name="cin" value="<c:if test='${utilisateur.cin > 0}'><fmt:formatNumber value='${utilisateur.cin}' minIntegerDigits='8' groupingUsed='false' /></c:if>" required pattern="[0-9]{8}" maxlength="8" inputmode="numeric" placeholder="8 chiffres" data-erreur="Le numéro de CIN doit contenir 8 chiffres.">
+                <c:if test="${not empty erreurs.cin}"><span class="help-block js-erreur"><c:out value="${erreurs.cin}" /></span></c:if>
+            </div>
+        </div>
+        <div class="col-sm-4">
+            <div class="form-group">
+                <label class="control-label" for="ville">Ville</label>
+                <input type="text" class="form-control" id="ville" name="ville" value="<c:out value='${utilisateur.ville}' />" maxlength="60" placeholder="Ex. : Sousse">
+            </div>
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label" for="adresse">Adresse</label>
+        <input type="text" class="form-control" id="adresse" name="adresse" value="<c:out value='${utilisateur.adresse}' />" maxlength="200" autocomplete="street-address">
+    </div>
+</fieldset>
+<fieldset>
+    <legend>Compte</legend>
+    <div class="row">
+        <div class="col-sm-6">
+            <div class="form-group${not empty erreurs.mail ? ' has-error' : ''}">
+                <label class="control-label" for="mail">Adresse e-mail <span class="obligatoire">*</span></label>
+                <input type="email" class="form-control" id="mail" name="mail" value="<c:out value='${utilisateur.mail}' />" required maxlength="120" autocomplete="email" placeholder="prenom.nom@exemple.com" data-erreur="L'adresse e-mail n'est pas valide.">
+                <c:if test="${not empty erreurs.mail}"><span class="help-block js-erreur"><c:out value="${erreurs.mail}" /></span></c:if>
+            </div>
+        </div>
+        <div class="col-sm-6">
+            <div class="form-group${not empty erreurs.login ? ' has-error' : ''}">
+                <label class="control-label" for="login">Login <span class="obligatoire">*</span></label>
+                <input type="text" class="form-control" id="login" name="login" value="<c:out value='${utilisateur.login}' />" required pattern=".{3,}" maxlength="40" autocomplete="username" data-erreur="Le login doit contenir au moins 3 caractères.">
+                <c:if test="${not empty erreurs.login}"><span class="help-block js-erreur"><c:out value="${erreurs.login}" /></span></c:if>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-6">
+            <div class="form-group${not empty erreurs.password ? ' has-error' : ''}">
+                <label class="control-label" for="password"><c:choose><c:when test="${inscription}">Mot de passe <span class="obligatoire">*</span></c:when><c:otherwise>Nouveau mot de passe</c:otherwise></c:choose></label>
+                <input type="password" class="form-control" id="password" name="password" value="" ${inscription ? 'required' : ''} pattern=".{6,}" autocomplete="new-password" data-erreur="Le mot de passe doit contenir au moins 6 caractères.">
+                <c:if test="${not empty erreurs.password}"><span class="help-block js-erreur"><c:out value="${erreurs.password}" /></span></c:if>
+                <c:if test="${not inscription}"><span class="help-block">Laissez vide pour garder le mot de passe actuel.</span></c:if>
+            </div>
+        </div>
+        <c:if test="${inscription}">
+        <div class="col-sm-6">
+            <div class="form-group${not empty erreurs.confirmation ? ' has-error' : ''}">
+                <label class="control-label" for="confirmation">Confirmer le mot de passe <span class="obligatoire">*</span></label>
+                <input type="password" class="form-control" id="confirmation" name="confirmation" value="" required autocomplete="new-password" data-egal-a="#password" data-erreur-requis="Confirmez votre mot de passe." data-erreur="Les deux mots de passe ne correspondent pas.">
+                <c:if test="${not empty erreurs.confirmation}"><span class="help-block js-erreur"><c:out value="${erreurs.confirmation}" /></span></c:if>
+            </div>
+        </div>
+        </c:if>
+    </div>
+</fieldset>

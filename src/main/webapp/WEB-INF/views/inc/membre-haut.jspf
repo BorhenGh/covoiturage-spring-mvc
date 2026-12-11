@@ -1,0 +1,75 @@
+<%@ page pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
+<%-- Haut de page des espaces conducteur et voyageur (gabarit ZONTAL).
+     Variables attendues : titrePage, espace (conducteur ou voyageur), menu. --%>
+<c:choose>
+    <c:when test="${espace == 'conducteur'}">
+        <c:set var="moi" value="${conducConnecter}" />
+        <c:set var="lienAccueil" value="AccueilC.html" />
+        <c:set var="lienDeconnexion" value="sedeconnecterC.html" />
+    </c:when>
+    <c:otherwise>
+        <c:set var="moi" value="${voyConnecter}" />
+        <c:set var="lienAccueil" value="AccueilV.html" />
+        <c:set var="lienDeconnexion" value="sedeconnecterV.html" />
+    </c:otherwise>
+</c:choose>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><c:out value="${titrePage}" /> – Covoiturage</title>
+    <link rel="icon" type="image/svg+xml" href="resources/img/logo-covoit.svg">
+    <link href="resources/t3/css/bootstrap.min.css" rel="stylesheet">
+    <link href="resources/t2/assets/css/font-awesome.css" rel="stylesheet">
+    <link href="resources/t2/assets/css/style.css" rel="stylesheet">
+    <link href="resources/assets/plugins/dataTables/dataTables.bootstrap.css" rel="stylesheet">
+    <link href="resources/css/covoit.css" rel="stylesheet">
+</head>
+<body>
+<div class="navbar navbar-inverse set-radius-zero covoit-navbar">
+    <div class="container">
+        <div class="navbar-header">
+            <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".menu-membre">
+                <span class="sr-only">Afficher le menu</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+            </button>
+            <a class="navbar-brand covoit-brand" href="${lienAccueil}"><img src="resources/img/logo-covoit.svg" alt=""> Covoiturage <small class="hidden-xs">Espace <c:out value="${espace}" /></small></a>
+        </div>
+        <div class="navbar-utilisateur hidden-xs">
+            <span class="avatar avatar-sm ${espace == 'conducteur' ? '' : 'avatar-bleu'}"><c:out value="${fn:substring(moi.prenom, 0, 1)}${fn:substring(moi.nom, 0, 1)}" /></span><c:out value="${moi.prenom} ${moi.nom}" />
+            <a class="btn btn-sombre btn-sm" href="${lienDeconnexion}"><i class="fa fa-sign-out"></i> Déconnexion</a>
+        </div>
+    </div>
+</div>
+<section class="menu-section">
+    <div class="container">
+        <div class="navbar-collapse collapse menu-membre">
+            <ul id="menu-top" class="nav navbar-nav">
+                <c:choose>
+                    <c:when test="${espace == 'conducteur'}">
+                        <li><a class="${menu == 'accueil' ? 'menu-top-active' : ''}" href="AccueilC.html"><i class="fa fa-home"></i> Accueil</a></li>
+                        <li><a class="${menu == 'trajets' ? 'menu-top-active' : ''}" href="Gtrajet.html"><i class="fa fa-road"></i> Mes trajets</a></li>
+                        <li><a class="${menu == 'publier' ? 'menu-top-active' : ''}" href="ajouterTr.html"><i class="fa fa-plus-circle"></i> Publier un trajet</a></li>
+                        <li><a class="${menu == 'demandes' ? 'menu-top-active' : ''}" href="Gdemande.html"><i class="fa fa-inbox"></i> Demandes de réservation</a></li>
+                        <li><a class="${menu == 'profil' ? 'menu-top-active' : ''}" href="modifierProfilC.html"><i class="fa fa-user"></i> Mon profil</a></li>
+                    </c:when>
+                    <c:otherwise>
+                        <li><a class="${menu == 'recherche' ? 'menu-top-active' : ''}" href="AccueilV.html"><i class="fa fa-search"></i> Rechercher un trajet</a></li>
+                        <li><a class="${menu == 'reservations' ? 'menu-top-active' : ''}" href="mesReservations.html"><i class="fa fa-ticket"></i> Mes réservations</a></li>
+                    </c:otherwise>
+                </c:choose>
+                <li class="visible-xs"><a href="${lienDeconnexion}"><i class="fa fa-sign-out"></i> Déconnexion (<c:out value="${moi.prenom}" />)</a></li>
+            </ul>
+        </div>
+    </div>
+</section>
+<div class="content-wrapper">
+    <div class="container">
+        <h1 class="page-head-line"><c:out value="${titrePage}" /></h1>
+        <%@ include file="alertes.jspf" %>

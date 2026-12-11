@@ -1,0 +1,7 @@
+<%@ page pageEncoding="UTF-8" %>
+<%-- Statut d'un trajet (variable « tr ») --%>
+<c:choose>
+    <c:when test="${tr.etat == 'accepter'}"><span class="label label-success">Validé</span></c:when>
+    <c:when test="${tr.etat == 'annuler'}"><span class="label label-danger">Annulé</span></c:when>
+    <c:otherwise><span class="label label-warning">En attente</span></c:otherwise>
+</c:choose>

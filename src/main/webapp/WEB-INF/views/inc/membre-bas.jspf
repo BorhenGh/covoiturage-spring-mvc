@@ -1,0 +1,16 @@
+<%@ page pageEncoding="UTF-8" %>
+    </div>
+</div>
+<!-- fin .content-wrapper -->
+<footer>
+    <div class="container">
+        Covoiturage · prototype scolaire (Spring MVC, JSP, Bootstrap 3) · <a href="home.html">Page d'accueil</a>
+    </div>
+</footer>
+<script src="resources/t3/js/jquery.js"></script>
+<script src="resources/t3/js/bootstrap.min.js"></script>
+<script src="resources/assets/plugins/dataTables/jquery.dataTables.js"></script>
+<script src="resources/assets/plugins/dataTables/dataTables.bootstrap.js"></script>
+<script src="resources/js/covoit.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<%@ page pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%-- Haut des pages de connexion et d'inscription.
+     Variables attendues : titrePage, espace (admin, conducteur ou voyageur). --%>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><c:out value="${titrePage}" /> – Covoiturage</title>
+    <link rel="icon" type="image/svg+xml" href="resources/img/logo-covoit.svg">
+    <link href="resources/t3/css/bootstrap.min.css" rel="stylesheet">
+    <link href="resources/t2/assets/css/font-awesome.css" rel="stylesheet">
+    <c:choose>
+        <c:when test="${espace == 'admin'}">
+    <link href="resources/assets/css/style.css" rel="stylesheet">
+    <link href="resources/assets/css/main-style.css" rel="stylesheet">
+        </c:when>
+        <c:otherwise>
+    <link href="resources/t2/assets/css/style.css" rel="stylesheet">
+        </c:otherwise>
+    </c:choose>
+    <link href="resources/css/covoit.css" rel="stylesheet">
+</head>
+<body class="${espace == 'admin' ? 'body-Login-back' : ''}">
+<div class="navbar navbar-inverse set-radius-zero covoit-navbar">
+    <div class="container">
+        <div class="navbar-header">
+            <a class="navbar-brand covoit-brand" href="home.html"><img src="resources/img/logo-covoit.svg" alt=""> Covoiturage</a>
+        </div>
+        <div class="navbar-utilisateur">
+            <a class="btn btn-sombre btn-sm" href="home.html"><i class="fa fa-home"></i> Accueil</a>
+        </div>
+    </div>
+</div>
+<div class="content-wrapper page-connexion">
+    <div class="container">

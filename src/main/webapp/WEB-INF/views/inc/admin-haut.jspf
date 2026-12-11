@@ -1,0 +1,73 @@
+<%@ page pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
+<%-- Haut de page de l'espace administrateur (gabarit SIMINTA).
+     Variables attendues : titrePage, menu (accueil, conducteurs, voyageurs, trajets, profil). --%>
+<c:set var="initialesAdmin" value="${fn:toUpperCase(fn:substring(adminConnecter.login, 0, 2))}" />
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><c:out value="${titrePage}" /> – Covoiturage</title>
+    <link rel="icon" type="image/svg+xml" href="resources/img/logo-covoit.svg">
+    <link href="resources/t3/css/bootstrap.min.css" rel="stylesheet">
+    <link href="resources/t2/assets/css/font-awesome.css" rel="stylesheet">
+    <link href="resources/assets/css/style.css" rel="stylesheet">
+    <link href="resources/assets/css/main-style.css" rel="stylesheet">
+    <link href="resources/assets/plugins/dataTables/dataTables.bootstrap.css" rel="stylesheet">
+    <link href="resources/assets/plugins/morris/morris-0.4.3.min.css" rel="stylesheet">
+    <link href="resources/css/covoit.css" rel="stylesheet">
+</head>
+<body>
+<div id="wrapper">
+    <nav class="navbar navbar-default navbar-fixed-top covoit-navbar" role="navigation" id="navbar">
+        <div class="navbar-header">
+            <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".sidebar-collapse">
+                <span class="sr-only">Afficher le menu</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+            </button>
+            <a class="navbar-brand covoit-brand" href="Accueil.html"><img src="resources/img/logo-covoit.svg" alt=""> Covoiturage <small class="hidden-xs">Administration</small></a>
+        </div>
+        <ul class="nav navbar-top-links navbar-right hidden-xs">
+            <li class="dropdown">
+                <a class="dropdown-toggle" data-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false">
+                    <span class="avatar avatar-sm avatar-orange"><c:out value="${initialesAdmin}" /></span><c:out value="${adminConnecter.login}" /> <span class="caret"></span>
+                </a>
+                <ul class="dropdown-menu dropdown-user">
+                    <li><a href="modifierProfilea.html"><i class="fa fa-user fa-fw"></i> Mon profil</a></li>
+                    <li class="divider"></li>
+                    <li><a href="sedeconnecter.html"><i class="fa fa-sign-out fa-fw"></i> Déconnexion</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+    <nav class="navbar-default navbar-static-side" role="navigation">
+        <div class="sidebar-collapse collapse">
+            <ul class="nav" id="side-menu">
+                <li>
+                    <div class="carte-admin clearfix">
+                        <span class="avatar avatar-orange"><c:out value="${initialesAdmin}" /></span>
+                        <strong><c:out value="${adminConnecter.login}" /></strong>
+                        <span class="role">Administrateur</span>
+                    </div>
+                </li>
+                <li class="${menu == 'accueil' ? 'selected' : ''}"><a href="Accueil.html"><i class="fa fa-dashboard fa-fw"></i> Tableau de bord</a></li>
+                <li class="${menu == 'conducteurs' ? 'selected' : ''}"><a href="CompteConducteur.html"><i class="fa fa-car fa-fw"></i> Comptes conducteurs</a></li>
+                <li class="${menu == 'voyageurs' ? 'selected' : ''}"><a href="CompteVoyageur.html"><i class="fa fa-users fa-fw"></i> Comptes voyageurs</a></li>
+                <li class="${menu == 'trajets' ? 'selected' : ''}"><a href="trajetsPublier.html"><i class="fa fa-road fa-fw"></i> Trajets publiés</a></li>
+                <li class="${menu == 'profil' ? 'selected' : ''}"><a href="modifierProfilea.html"><i class="fa fa-user fa-fw"></i> Mon profil</a></li>
+                <li><a href="sedeconnecter.html"><i class="fa fa-sign-out fa-fw"></i> Déconnexion</a></li>
+            </ul>
+        </div>
+    </nav>
+    <div id="page-wrapper">
+        <div class="row">
+            <div class="col-lg-12">
+                <h1 class="page-header"><c:out value="${titrePage}" /></h1>
+            </div>
+        </div>
+        <%@ include file="alertes.jspf" %>

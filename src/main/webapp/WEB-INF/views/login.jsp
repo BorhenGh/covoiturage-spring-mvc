@@ -1,68 +1,27 @@
-
-<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
-    pageEncoding="ISO-8859-1"%>
-<%@taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
-<%@taglib uri="http://www.springframework.org/tags/form" prefix="f"%><html>
-
-<html>
-
-<head>
-  <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Interface  login administrateur</title>
-    <!-- Core CSS - Include with every page -->
-    <link href="resources/assets/plugins/bootstrap/bootstrap.css" rel="stylesheet" />
-    <link href="resources/assets/font-awesome/css/font-awesome.css" rel="stylesheet" />
-    <link href="resources/assets/plugins/pace/pace-theme-big-counter.css" rel="stylesheet" />
-   <link href="resources/assets/css/style.css" rel="stylesheet" />
-      <link href="resources/assets/css/main-style.css" rel="stylesheet" />
-
-</head>
-
-
-
-
-<body class="body-Login-back">
-
-    <div class="container">
-       
-            <div class="col-md-4 col-md-offset-4">
-                <div class="login-panel panel panel-default">                  
-                    <div class="panel-heading">
-                        <h3 class="panel-title">Please Sign In</h3>
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<c:set var="titrePage" value="Connexion administrateur" />
+<c:set var="espace" value="admin" />
+<%@ include file="inc/public-haut.jspf" %>
+        <div class="panel panel-default panel-connexion">
+            <div class="panel-heading">
+                <img src="resources/img/logo-covoit.svg" alt="">
+                <h1>Connexion administrateur</h1>
+            </div>
+            <div class="panel-body">
+                <%@ include file="inc/alertes.jspf" %>
+                <form action="SeConnecter.html" method="post" class="js-valider">
+                    <div class="form-group">
+                        <label class="control-label" for="login">Login</label>
+                        <input class="form-control" id="login" name="login" type="text" value="<c:out value='${loginSaisi}' />" required autofocus autocomplete="username" data-erreur="Saisissez votre login.">
                     </div>
-                    <div class="panel-body">
-                    
-                 
-                    
-                        <f:form role="form"   action="SeConnecter.html"  method="post" modelAttribute="admin" >
-                            <fieldset>
-                                <div class="form-group">
-                                    <input class="form-control" placeholder="Login" name="login" type="text" >
-                                </div>
-                                <div class="form-group">
-                                    <input class="form-control" placeholder="Password" name="password" type="password" >
-                                </div>
-                                <div class="checkbox">
-                                    <label>
-                                        <input  type="checkbox" value="Remember Me">Remember Me
-                                    </label>
-                                </div>
-                                <!-- Change this to a button or input when using this as a form -->
-                                <button class="btn btn-lg btn-success btn-block">Login</button>
-                            </fieldset>
-                        </f:form>
+                    <div class="form-group">
+                        <label class="control-label" for="password">Mot de passe</label>
+                        <input class="form-control" id="password" name="password" type="password" required autocomplete="current-password" data-erreur="Saisissez votre mot de passe.">
                     </div>
-                </div>
+                    <button type="submit" class="btn btn-primary btn-lg btn-block"><i class="fa fa-sign-in"></i> Se connecter</button>
+                </form>
+                <p class="lien-bas"><a href="home.html"><i class="fa fa-arrow-left"></i> Retour à l'accueil</a></p>
             </div>
         </div>
-    
-
-     <!-- Core Scripts - Include with every page -->
-    <script src="resources/assets/plugins/jquery-1.10.2.js"></script>
-    <script src="resources/assets/plugins/bootstrap/bootstrap.min.js"></script>
-    <script src="resources/assets/plugins/metisMenu/jquery.metisMenu.js"></script>
-
-</body>
-
-</html>
+<%@ include file="inc/public-bas.jspf" %>

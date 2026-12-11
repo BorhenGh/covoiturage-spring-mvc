@@ -1,0 +1,16 @@
+<%@ page pageEncoding="UTF-8" %>
+    </div>
+    <!-- fin #page-wrapper -->
+</div>
+<!-- fin #wrapper -->
+<script src="resources/t3/js/jquery.js"></script>
+<script src="resources/t3/js/bootstrap.min.js"></script>
+<script src="resources/assets/plugins/dataTables/jquery.dataTables.js"></script>
+<script src="resources/assets/plugins/dataTables/dataTables.bootstrap.js"></script>
+<c:if test="${menu == 'accueil'}">
+<script src="resources/assets/plugins/morris/raphael-2.1.0.min.js"></script>
+<script src="resources/assets/plugins/morris/morris.js"></script>
+</c:if>
+<script src="resources/js/covoit.js"></script>
+</body>
+</html>

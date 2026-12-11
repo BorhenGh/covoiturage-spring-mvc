@@ -1,0 +1,19 @@
+<%@ page pageEncoding="UTF-8" %>
+<%-- Message affiché après une action (attributs « succes » / « erreur », souvent en flash après redirection) --%>
+<c:if test="${not empty succes}">
+<div class="alert alert-success alert-dismissible" role="alert">
+    <button type="button" class="close" data-dismiss="alert" aria-label="Fermer"><span aria-hidden="true">&times;</span></button>
+    <i class="fa fa-check-circle"></i><c:out value="${succes}" />
+</div>
+</c:if>
+<c:if test="${not empty erreur}">
+<div class="alert alert-danger alert-dismissible" role="alert">
+    <button type="button" class="close" data-dismiss="alert" aria-label="Fermer"><span aria-hidden="true">&times;</span></button>
+    <i class="fa fa-exclamation-triangle"></i><c:out value="${erreur}" />
+</div>
+</c:if>
+<c:if test="${not empty erreurs}">
+<div class="alert alert-danger" role="alert">
+    <i class="fa fa-exclamation-triangle"></i>Le formulaire contient des erreurs : corrigez les champs indiqués en rouge.
+</div>
+</c:if>
