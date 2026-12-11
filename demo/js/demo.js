@@ -754,13 +754,15 @@
         var annules = filtrer(trajets, function (t) { return t.etat === 'annuler'; }).length;
         function nouveau(x) { return x.etat === 'nouveau'; }
         var condAttente = filtrer(cond, nouveau).length, voyAttente = filtrer(voy, nouveau).length;
+        var resAttente = filtrer(D.reservations, function (r) { return r.etat === 'en attente'; }).length;
 
         var h = '<p class="page-sous-titre">Bienvenue, ' + e(moi.login) + '. Voici les chiffres de la plateforme.</p>';
         h += '<div class="row">' +
             tuile('', 'fa-car', cond.length, 'Conducteurs', '<a href="CompteConducteur.html">Gérer les comptes <i class="fa fa-arrow-right"></i></a>', 'col-sm-6 col-lg-3') +
             tuile('tuile-bleu', 'fa-users', voy.length, 'Voyageurs', '<a href="CompteVoyageur.html">Gérer les comptes <i class="fa fa-arrow-right"></i></a>', 'col-sm-6 col-lg-3') +
             tuile('tuile-orange', 'fa-road', trajets.length, 'Trajets publiés', '<a href="trajetsPublier.html">Voir les trajets <i class="fa fa-arrow-right"></i></a>', 'col-sm-6 col-lg-3') +
-            tuile('tuile-nuit', 'fa-ticket', D.reservations.length, 'Réservations', '<span class="text-muted small">Acceptées ou refusées par les conducteurs</span>', 'col-sm-6 col-lg-3') +
+            tuile('tuile-nuit', 'fa-ticket', D.reservations.length, 'Réservations', '<span class="text-muted small">' +
+                (resAttente ? 'dont ' + resAttente + ' en attente de réponse' : 'Toutes ont reçu une réponse') + '</span>', 'col-sm-6 col-lg-3') +
             '</div>';
 
         var corps;

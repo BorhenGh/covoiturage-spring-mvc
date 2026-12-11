@@ -18,6 +18,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.projet.pfe.entities.Administrateur;
 import com.projet.pfe.entities.Conducteur;
+import com.projet.pfe.entities.Reservation;
 import com.projet.pfe.entities.Trajet;
 import com.projet.pfe.entities.User;
 import com.projet.pfe.entities.Voyageur;
@@ -109,7 +110,15 @@ public class AdministrateurController {
 		model.addAttribute("nbConducteurs", listC.size());
 		model.addAttribute("nbVoyageurs", listV.size());
 		model.addAttribute("nbTrajets", listT.size());
-		model.addAttribute("nbReservations", remetier.getAllReservation().size());
+		List<Reservation> listR = remetier.getAllReservation();
+		int reservationsAttente = 0;
+		for (Reservation r : listR) {
+			if ("en attente".equals(r.getEtat())) {
+				reservationsAttente++;
+			}
+		}
+		model.addAttribute("nbReservations", listR.size());
+		model.addAttribute("nbReservationsAttente", reservationsAttente);
 		model.addAttribute("nbConducteursAttente", conducteursAttente);
 		model.addAttribute("nbVoyageursAttente", voyageursAttente);
 		model.addAttribute("nbTrajetsAttente", trajetsAValider.size());

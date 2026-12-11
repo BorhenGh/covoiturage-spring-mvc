@@ -36,7 +36,7 @@
                     <i class="fa fa-ticket"></i>
                     <div class="tuile-chiffre">${nbReservations}</div>
                     <div class="tuile-libelle">Réservations</div>
-                    <span class="text-muted small">Acceptées ou refusées par les conducteurs</span>
+                    <span class="text-muted small"><c:choose><c:when test="${nbReservationsAttente == 0}">Toutes ont reçu une réponse</c:when><c:otherwise>dont ${nbReservationsAttente} en attente de réponse</c:otherwise></c:choose></span>
                 </div>
             </div>
         </div>
