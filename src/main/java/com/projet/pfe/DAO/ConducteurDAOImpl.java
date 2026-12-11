@@ -43,6 +43,14 @@ public class ConducteurDAOImpl implements IConducteurDAO {
 	}
 
 	@Override
+	public Conducteur getConducteurByLogin(String login) {
+		Query req = em.createQuery(" Select c From Conducteur c WHERE c.login = :x");
+		req.setParameter("x", login);
+		List<?> liste = req.getResultList();
+		return liste.isEmpty() ? null : (Conducteur) liste.get(0);
+	}
+
+	@Override
 	public void insertConducteur(Conducteur conducteur) {
 	em.persist(conducteur);
 		
@@ -56,14 +64,17 @@ public class ConducteurDAOImpl implements IConducteurDAO {
 
 	@Override
 	public void deleteConducteur(int idConducteur) {
-	em.remove(em.find(Conducteur.class, idConducteur));
-	
+		// ses trajets et leurs réservations sont supprimés en cascade
+		Conducteur c = em.find(Conducteur.class, idConducteur);
+		if (c != null) {
+			em.remove(c);
+		}
 		
 	}
 
 	@Override
 	public List<Conducteur> getAllConducteur() {
-		String sql =" Select c From Conducteur c ";
+		String sql =" Select c From Conducteur c ORDER BY c.id DESC";
 		
 
 		Query req = em.createQuery(sql);

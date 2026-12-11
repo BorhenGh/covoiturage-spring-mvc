@@ -6,7 +6,8 @@ import javax.persistence.EntityManager;
 import javax.persistence.PersistenceContext;
 import javax.persistence.Query;
 
-import com.projet.pfe.entities.Conducteur;
+import com.projet.pfe.entities.Reservation;
+import com.projet.pfe.entities.Trajet;
 import com.projet.pfe.entities.Voyageur;
 
 public class VoyageurDAOImpl implements IVoyageurDAO {
@@ -39,6 +40,14 @@ Voyageur vo = em.find(Voyageur.class,idVoyageur);
 	}
 
 	@Override
+	public Voyageur getVoyageurByLogin(String login) {
+		Query req = em.createQuery(" Select v From Voyageur v WHERE v.login = :x");
+		req.setParameter("x", login);
+		List<?> liste = req.getResultList();
+		return liste.isEmpty() ? null : (Voyageur) liste.get(0);
+	}
+
+	@Override
 	public void insertVoyageur(Voyageur Voyageur) {
 	em.persist(Voyageur);
 		
@@ -52,13 +61,24 @@ Voyageur vo = em.find(Voyageur.class,idVoyageur);
 
 	@Override
 	public void deleteVoyageur(int idVoyageur) {
-	em.remove(em.find(Voyageur.class,idVoyageur));
+		Voyageur v = em.find(Voyageur.class, idVoyageur);
+		if (v == null) {
+			return;
+		}
+		// rendre les places réservées avant de supprimer les réservations (cascade)
+		for (Reservation r : v.getReservations()) {
+			if (!"refusee".equals(r.getEtat())) {
+				Trajet t = r.getTrajet();
+				t.setNb_places(t.getNb_places() + 1);
+			}
+		}
+		em.remove(v);
 		
 	}
 
 	@Override
 	public List<Voyageur> getAllVoyageur() {
-		String sql =" Select v From Voyageur v ";
+		String sql =" Select v From Voyageur v ORDER BY v.id DESC";
 			
 
 		Query req = em.createQuery(sql);

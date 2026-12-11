@@ -48,6 +48,7 @@
 	<bean id="reDAO" class="com.projet.pfe.DAO.ReservationDAOImpl"/>
 	<bean id="remetier" class="com.projet.pfe.metier.ReservationmetierImpl" >
 		<property name="reDAO" ref="reDAO"></property>
+		<property name="teDAO" ref="teDAO"></property>
 	</bean>
 	<bean id="teDAO" class="com.projet.pfe.DAO.TrajetDAOImpl"/>
 	
@@ -71,7 +72,7 @@
 	<!-- Root Context: defines shared resources visible to all other web components -->
 		<bean id="datasource" class="org.springframework.jdbc.datasource.DriverManagerDataSource">
 		<property name="driverClassName" value="com.mysql.jdbc.Driver"></property>
-		<property name="url" value="jdbc:mysql://localhost:3306/Covoiturage"></property>
+		<property name="url" value="jdbc:mysql://localhost:3306/Covoiturage?useUnicode=true&amp;characterEncoding=UTF-8"></property>
 		<property name="username" value="root"></property>
 		<property name="password" value=""></property>
 	</bean>

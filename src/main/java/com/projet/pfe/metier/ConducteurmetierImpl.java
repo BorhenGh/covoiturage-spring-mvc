@@ -32,6 +32,11 @@ public IConducteurDAO conDAO;
 	}
 
 	@Override
+	public Conducteur getConducteurByLogin(String login) {
+		return conDAO.getConducteurByLogin(login);
+	}
+
+	@Override
 	public void insertConducteur(Conducteur conducteur) {
 		conDAO.insertConducteur(conducteur);
 		

@@ -1,8 +1,10 @@
 package com.projet.pfe.entities;
 
 import javax.persistence.Entity;
+import javax.persistence.PrimaryKeyJoinColumn;
 @Entity
-public class Administrateur extends User{	
+@PrimaryKeyJoinColumn(name="idUser")
+public class Administrateur extends User{
 	public Administrateur(String nom, String prenom, int cin, int age,
 			String ville, int code_p, String adresse, String mail,
 			String login,String etat, String password) {

@@ -30,6 +30,11 @@ IVoyageurDAO vouDAO;
 	}
 
 	@Override
+	public Voyageur getVoyageurByLogin(String login) {
+		return vouDAO.getVoyageurByLogin(login);
+	}
+
+	@Override
 	public void insertVoyageur(Voyageur Voyageur) {
 		vouDAO.insertVoyageur(Voyageur);
 		

@@ -10,6 +10,7 @@ public interface IConducteurmetier {
 	
 	public Conducteur getConducteurById(int idConducteur);
 	public Conducteur getConducteurByloginAndPassword(String login,String passWord);
+	public Conducteur getConducteurByLogin(String login);
 	public void insertConducteur(Conducteur conducteur);
 	public void updateConducteur(Conducteur conducteur);
 	public void deleteConducteur(int idConducteur);

@@ -1,5 +1,6 @@
 package com.projet.pfe.metier;
 
+import java.util.Date;
 import java.util.List;
 
 import org.springframework.transaction.annotation.Transactional;
@@ -42,20 +43,23 @@ ITrajetDAO teDAO;
 
 	@Override
 	public List<Trajet> getAllTrajetByConducteur(int id) {
-		// TODO Auto-generated method stub
-		return null;
+		return teDAO.getAllTrajetByConducteur(id);
 	}
 
 	@Override
 	public List<Trajet> getAllTrajetByVoyageur(int id) {
-		// TODO Auto-generated method stub
-		return null;
+		return teDAO.getAllTrajetByVoyageur(id);
 	}
 
 	@Override
 	public List<Trajet> getAllTrajet() {
 		// TODO Auto-generated method stub
 		return teDAO.getAllTrajet();
+	}
+
+	@Override
+	public List<Trajet> rechercherTrajets(String depart, String arrivee, Date date) {
+		return teDAO.rechercherTrajets(depart, arrivee, date);
 	}
 
 }

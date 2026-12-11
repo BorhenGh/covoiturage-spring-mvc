@@ -1,9 +1,19 @@
 package com.projet.pfe.entities;
 
+import java.util.List;
+
+import javax.persistence.CascadeType;
 import javax.persistence.Entity;
+import javax.persistence.OneToMany;
+import javax.persistence.PrimaryKeyJoinColumn;
 
 @Entity
+@PrimaryKeyJoinColumn(name="idUser")
 public class Voyageur extends User {
+
+	// supprimer un voyageur supprime ses réservations
+	@OneToMany(mappedBy="voyageur", cascade=CascadeType.REMOVE)
+	private List<Reservation> reservations;
 
 	public Voyageur() {
 		super();
@@ -18,6 +28,8 @@ public class Voyageur extends User {
 		// TODO Auto-generated constructor stub
 	}
 
-		// TODO Auto-generated constructor stub
+	public List<Reservation> getReservations() {
+		return reservations;
 	}
 
+}

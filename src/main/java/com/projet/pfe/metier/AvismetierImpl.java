@@ -20,8 +20,7 @@ public class AvismetierImpl implements IAvismetier {
 
 	@Override
 	public Avis getAvisById(int idAvis) {
-		avisdao.getAvisById(idAvis);
-		return null;
+		return avisdao.getAvisById(idAvis);
 	}
 
 	@Override

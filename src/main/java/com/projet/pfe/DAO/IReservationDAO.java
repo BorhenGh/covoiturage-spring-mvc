@@ -7,7 +7,9 @@ import com.projet.pfe.entities.Reservation;
 public interface IReservationDAO {
 	public Reservation getReservationById(int idReservation);
 	public void insertReservation(Reservation r);
+	public void updateReservation(Reservation r);
 	public void deleteReservation(int idReservation);
+	public List<Reservation> getAllReservation();
 	public List<Reservation> getAllReservationByConducteur(int id);
 	public List<Reservation> getAllReservationByVoyageur(int id);
 

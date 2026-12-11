@@ -1,13 +1,21 @@
 package com.projet.pfe.entities;
 
 import java.util.Date;
+import java.util.List;
 
-
+import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.JoinColumn;
+import javax.persistence.ManyToOne;
+import javax.persistence.OneToMany;
+import javax.persistence.Temporal;
+import javax.persistence.TemporalType;
+
+import org.springframework.format.annotation.DateTimeFormat;
 
 @Entity
 public class Trajet {
@@ -15,10 +23,27 @@ public class Trajet {
 	@Column(name="idTrajet")
 	@GeneratedValue(strategy = GenerationType.AUTO)
 	private int id;
+	// format envoyé par <input type="date">
 	@Column
+	@Temporal(TemporalType.DATE)
+	@DateTimeFormat(pattern = "yyyy-MM-dd")
 	private Date date_depart;
 	@Column
+	@Temporal(TemporalType.DATE)
+	@DateTimeFormat(pattern = "yyyy-MM-dd")
 	private Date date_arrivee;
+	// places encore libres (diminue à chaque réservation)
+	@Column
+	private int nb_places;
+
+	// conducteur qui a publié le trajet
+	@ManyToOne
+	@JoinColumn(name="idConducteur")
+	private Conducteur conducteur;
+
+	// supprimer un trajet supprime aussi ses réservations
+	@OneToMany(mappedBy="trajet", cascade=CascadeType.REMOVE)
+	private List<Reservation> reservations;
 	@Column
 	private int distance;
 	@Column
@@ -38,6 +63,31 @@ public class Trajet {
 	
 	public Date getDate_arrivee() {
 		return date_arrivee;
+	}
+
+
+	public int getNb_places() {
+		return nb_places;
+	}
+
+
+	public void setNb_places(int nb_places) {
+		this.nb_places = nb_places;
+	}
+
+
+	public Conducteur getConducteur() {
+		return conducteur;
+	}
+
+
+	public void setConducteur(Conducteur conducteur) {
+		this.conducteur = conducteur;
+	}
+
+
+	public List<Reservation> getReservations() {
+		return reservations;
 	}
 
 
