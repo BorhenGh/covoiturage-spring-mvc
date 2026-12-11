@@ -1,437 +1,363 @@
 package com.projet.pfe;
 
 import java.util.List;
-
-import java.util.Locale;
+import java.util.Map;
 
 import javax.servlet.http.HttpSession;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.projet.pfe.entities.Administrateur;
 import com.projet.pfe.entities.Conducteur;
 import com.projet.pfe.entities.Trajet;
+import com.projet.pfe.entities.User;
 import com.projet.pfe.entities.Voyageur;
 import com.projet.pfe.metier.IAdministrateurmetier;
 import com.projet.pfe.metier.IConducteurmetier;
-import com.projet.pfe.metier.IVoyageurmetier;
+import com.projet.pfe.metier.IReservationmetier;
 import com.projet.pfe.metier.ITrajetmetier;
+import com.projet.pfe.metier.IVoyageurmetier;
 
 
 @Controller
 public class AdministrateurController {
-	
-	
+
+
 	@Autowired
 	public IAdministrateurmetier adminmetier;
-
-	
-
-	
-	
 	@Autowired
-public IConducteurmetier conmetier;
+	public IConducteurmetier conmetier;
 	@Autowired
 	public IVoyageurmetier voimetier;
-
-
 	@Autowired
 	public ITrajetmetier trmetier;
+	@Autowired
+	public IReservationmetier remetier;
+
+	private Administrateur connecte(HttpSession session) {
+		return (Administrateur) session.getAttribute("adminConnecter");
+	}
+
+	private static String nomComplet(User u) {
+		return u.getPrenom() + " " + u.getNom();
+	}
+
 	@RequestMapping(value = "/login")
-	public String login(Locale locale, Model model) {
-		
+	public String login() {
 		return "login";
 	}
-	
-	
 
-	@RequestMapping(value = "/SeConnecter")
-	public String SeConnecter(@ModelAttribute Administrateur admin ,HttpSession session, Locale locale, Model model) {
-	Administrateur admin2 = 	adminmetier.getAdminByloginAndPassword(admin.getLogin(), admin.getPassword());
-	
-	if (admin2 != null ) {
-		
-		
+	@RequestMapping(value = "/SeConnecter", method = RequestMethod.POST)
+	public String SeConnecter(@ModelAttribute Administrateur admin, HttpSession session, Model model) {
+		Administrateur admin2 = adminmetier.getAdminByloginAndPassword(admin.getLogin(), admin.getPassword());
+		if (admin2 == null) {
+			model.addAttribute("erreur", "Login ou mot de passe incorrect.");
+			model.addAttribute("loginSaisi", admin.getLogin());
+			return "login";
+		}
 		session.setAttribute("adminConnecter", admin2);
-		
-		
-		return "Accueil";
-
-		
+		return "redirect:/Accueil.html";
 	}
-	else {
-		return "login";
-	
-	}
-	}
-	
 
 	@RequestMapping(value = "/sedeconnecter")
-	public String sedeconnecter(Locale locale,HttpSession session , Model model) {
-		
-		session.setAttribute("adminConnecter", null);
-		
-	return "login";
-}
+	public String sedeconnecter(HttpSession session, RedirectAttributes flash) {
+		session.removeAttribute("adminConnecter");
+		flash.addFlashAttribute("succes", "Vous êtes déconnecté.");
+		return "redirect:/login.html";
+	}
+
+	/** Tableau de bord : compteurs réels calculés à partir de la base. */
+	@RequestMapping(value = "/Accueil")
+	public String Accueil(HttpSession session, Model model) {
+		if (connecte(session) == null) {
+			return "redirect:/login.html";
+		}
+		List<Conducteur> listC = conmetier.getAllConducteur();
+		List<Voyageur> listV = voimetier.getAllVoyageur();
+		List<Trajet> listT = trmetier.getAllTrajet();
+		int comptesAttente = 0;
+		for (Conducteur c : listC) {
+			if ("nouveau".equals(c.getEtat())) {
+				comptesAttente++;
+			}
+		}
+		for (Voyageur v : listV) {
+			if ("nouveau".equals(v.getEtat())) {
+				comptesAttente++;
+			}
+		}
+		int trajetsAttente = 0, trajetsValides = 0, trajetsAnnules = 0;
+		for (Trajet t : listT) {
+			if ("accepter".equals(t.getEtat())) {
+				trajetsValides++;
+			} else if ("annuler".equals(t.getEtat())) {
+				trajetsAnnules++;
+			} else {
+				trajetsAttente++;
+			}
+		}
+		model.addAttribute("nbConducteurs", listC.size());
+		model.addAttribute("nbVoyageurs", listV.size());
+		model.addAttribute("nbTrajets", listT.size());
+		model.addAttribute("nbReservations", remetier.getAllReservation().size());
+		model.addAttribute("nbComptesAttente", comptesAttente);
+		model.addAttribute("nbTrajetsAttente", trajetsAttente);
+		model.addAttribute("nbTrajetsValides", trajetsValides);
+		model.addAttribute("nbTrajetsAnnules", trajetsAnnules);
+		model.addAttribute("derniersTrajets", listT.size() > 5 ? listT.subList(0, 5) : listT);
+		return "Accueil";
+	}
+
+	// ---------- comptes conducteurs ----------
 
 	@RequestMapping(value = "/CompteConducteur")
-	public String CompteConducteur(Locale locale,HttpSession session , Model model) {	
-		Administrateur  admin  = (Administrateur) session.getAttribute("adminConnecter");
-		
-		if (admin != null )
-		{
-		
-			
-			 List<Conducteur>   listC =  conmetier.getAllConducteur();
-			
-			 model.addAttribute("listC", listC);
-			
-	return "CompteConducteur";
+	public String CompteConducteur(HttpSession session, Model model) {
+		if (connecte(session) == null) {
+			return "redirect:/login.html";
 		}
-	else {
-		return "login";
+		model.addAttribute("listC", conmetier.getAllConducteur());
+		return "CompteConducteur";
 	}
-	}
-	
-	
-	@RequestMapping(value = "/annulerCond")
-	public String annulerCond ( @RequestParam("id") int id2  ,  Locale locale,HttpSession session , Model model) {	
-		Administrateur  admin  = (Administrateur) session.getAttribute("adminConnecter");
-		
-		if (admin != null )
-		{
-		
-			conmetier.deleteConducteur(id2);
-			
-			
-			
-			
-			
-			 List<Conducteur>   listC =  conmetier.getAllConducteur();
-			
-			 model.addAttribute("listC", listC);
-			
-	return "CompteConducteur";
-		}
-	else {
-		return "login";
-	}
-	}
+
 	@RequestMapping(value = "/validerCond")
-	public String validerconCond ( @RequestParam("id") int id2  ,  Locale locale,HttpSession session , Model model) {	
-		Administrateur  admin  = (Administrateur) session.getAttribute("adminConnecter");
-		
-		if (admin != null )
-		{
-		
-	Conducteur	c=conmetier.getConducteurById(id2);
-	c.setEtat("valider");
-			
-	conmetier.updateConducteur(c);
-			
-			
-			
-			 List<Conducteur>   listC =  conmetier.getAllConducteur();
-			
-			 model.addAttribute("listC", listC);
-			
-	return "CompteConducteur";
+	public String validerCond(@RequestParam("id") int id, HttpSession session, RedirectAttributes flash) {
+		return changerEtatConducteur(id, "valider", "Le compte de %s a été validé.", session, flash);
+	}
+
+	/** Désactiver ne supprime plus le compte : il ne peut simplement plus se connecter. */
+	@RequestMapping(value = "/desactiverCond")
+	public String desactiverCond(@RequestParam("id") int id, HttpSession session, RedirectAttributes flash) {
+		return changerEtatConducteur(id, "desactiver", "Le compte de %s a été désactivé.", session, flash);
+	}
+
+	private String changerEtatConducteur(int id, String etat, String message, HttpSession session,
+			RedirectAttributes flash) {
+		if (connecte(session) == null) {
+			return "redirect:/login.html";
 		}
-	else {
-		return "login";
+		Conducteur c = conmetier.getConducteurById(id);
+		if (c != null) {
+			c.setEtat(etat);
+			conmetier.updateConducteur(c);
+			flash.addFlashAttribute("succes", String.format(message, nomComplet(c)));
+		}
+		return "redirect:/CompteConducteur.html";
 	}
+
+	/** Suppression définitive (avec ses trajets) : demandée après confirmation dans la page. */
+	@RequestMapping(value = "/annulerCond")
+	public String annulerCond(@RequestParam("id") int id, HttpSession session, RedirectAttributes flash) {
+		if (connecte(session) == null) {
+			return "redirect:/login.html";
+		}
+		Conducteur c = conmetier.getConducteurById(id);
+		if (c != null) {
+			conmetier.deleteConducteur(id);
+			flash.addFlashAttribute("succes", "Le compte de " + nomComplet(c) + " a été supprimé.");
+		}
+		return "redirect:/CompteConducteur.html";
 	}
+
 	@RequestMapping(value = "/modifierCond")
-	public String modifierCond ( @RequestParam("id") int id3  ,  Locale locale,HttpSession session , Model model) {	
-		Administrateur  admin  = (Administrateur) session.getAttribute("adminConnecter");
-		
-		if (admin != null )
-		{
-			 
-			
-			 model.addAttribute("Conducteur",conmetier.getConducteurById(id3));
-			
-			 session.setAttribute("idC", id3);
-			 
-	return "modifierCond";
+	public String modifierCond(@RequestParam("id") int id, HttpSession session, Model model) {
+		if (connecte(session) == null) {
+			return "redirect:/login.html";
 		}
-	else {
-		return "login";
-	}
-	}
-	
-	@RequestMapping(value = "/updateCond")
-	public String updateCond ( @ModelAttribute Conducteur cond ,  Locale locale,HttpSession session , Model model) {	
-		Administrateur  admin  = (Administrateur) session.getAttribute("adminConnecter");
-		
-		if (admin != null )
-		{
-			 
-			
-			int id =   (Integer) session.getAttribute("idC");
-		Conducteur	cond2 =  conmetier.getConducteurById(id);
-			
-		
-		
-		cond2.setLogin(cond.getLogin());
-		
-		cond2.setPassword(cond.getPassword());
-		cond2.setNom(cond.getNom());
-		cond2.setPrenom(cond.getPrenom());
-		cond2.setMail(cond.getMail());
-		cond2.setAdresse(cond.getAdresse());
-		cond2.setAge(cond.getAge());
-		cond2.setCin(cond.getCin());
-		
-			conmetier.updateConducteur(cond2);
-			 List<Conducteur>   listC =  conmetier.getAllConducteur();
-				
-			 model.addAttribute("listC", listC);
-			
-	return "CompteConducteur";
+		Conducteur c = conmetier.getConducteurById(id);
+		if (c == null) {
+			return "redirect:/CompteConducteur.html";
 		}
-	else {
-		return "login";
+		model.addAttribute("utilisateur", c);
+		return "modifierCond";
 	}
+
+	@RequestMapping(value = "/updateCond", method = RequestMethod.POST)
+	public String updateCond(@ModelAttribute("utilisateur") Conducteur cond, BindingResult br,
+			HttpSession session, Model model, RedirectAttributes flash) {
+		if (connecte(session) == null) {
+			return "redirect:/login.html";
+		}
+		Conducteur cond2 = conmetier.getConducteurById(cond.getId());
+		if (cond2 == null) {
+			return "redirect:/CompteConducteur.html";
+		}
+		Map<String, String> erreurs = Formulaires.verifierUtilisateur(cond, br, false);
+		Conducteur autre = conmetier.getConducteurByLogin(Formulaires.nettoyer(cond.getLogin()));
+		if (autre != null && autre.getId() != cond2.getId()) {
+			erreurs.put("login", "Ce login est déjà utilisé par un autre conducteur.");
+		}
+		if (!erreurs.isEmpty()) {
+			model.addAttribute("erreurs", erreurs);
+			return "modifierCond";
+		}
+		Formulaires.copierProfil(cond, cond2);
+		conmetier.updateConducteur(cond2);
+		flash.addFlashAttribute("succes", "Le compte de " + nomComplet(cond2) + " a été modifié.");
+		return "redirect:/CompteConducteur.html";
 	}
+
+	// ---------- comptes voyageurs ----------
+
 	@RequestMapping(value = "/CompteVoyageur")
-	public String CompteVoaygeur(Locale locale,HttpSession session , Model model) {	
-		Administrateur  admin  = (Administrateur) session.getAttribute("adminConnecter");
-		
-		if (admin != null )
-		{
-			
-
-			List<Voyageur>   listV =voimetier.getAllVoyageur();
-				
-			 model.addAttribute("listV", listV);
-	return "CompteVoyageur";
+	public String CompteVoyageur(HttpSession session, Model model) {
+		if (connecte(session) == null) {
+			return "redirect:/login.html";
 		}
-	else {
-		return "login";
+		model.addAttribute("listV", voimetier.getAllVoyageur());
+		return "CompteVoyageur";
 	}
-	}
+
 	@RequestMapping(value = "/validerVoy")
-	public String validerVoy ( @RequestParam("id") int id3  ,  Locale locale,HttpSession session , Model model) {	
-		Administrateur  admin  = (Administrateur) session.getAttribute("adminConnecter");
-		
-		if (admin != null )
-		{
-		
-	Voyageur ve=voimetier.getVoyageurById(id3);
-	ve.setEtat("valider");		
-	voimetier.updateVoyageur(ve);
-			
-			
-			
-			 List<Voyageur>   listV =  voimetier.getAllVoyageur();
-			
-			 model.addAttribute("listV", listV);
-			
-	return "CompteVoyageur";
-		}
-	else {
-		return "login";
+	public String validerVoy(@RequestParam("id") int id, HttpSession session, RedirectAttributes flash) {
+		return changerEtatVoyageur(id, "valider", "Le compte de %s a été validé.", session, flash);
 	}
-	}
-	
-	
 
-	
-	@RequestMapping(value = "/modifierVoy")
-	public String modifierVoy ( @RequestParam("id") int id3  ,  Locale locale,HttpSession session , Model model) {	
-		Administrateur  admin  = (Administrateur) session.getAttribute("adminConnecter");
-		
-		if (admin != null )
-		{
-			 
-			
-			 model.addAttribute("voyageur",voimetier.getVoyageurById(id3));
-			 session.setAttribute("idC", id3);
-	return "modifierVoy";
-		}
-	else {
-		return "login";
+	@RequestMapping(value = "/desactiverVoy")
+	public String desactiverVoy(@RequestParam("id") int id, HttpSession session, RedirectAttributes flash) {
+		return changerEtatVoyageur(id, "desactiver", "Le compte de %s a été désactivé.", session, flash);
 	}
-	}
-	@RequestMapping(value = "/updateVoy")
-	public String updateVoy ( @ModelAttribute Conducteur voy ,  Locale locale,HttpSession session , Model model) {	
-		Administrateur  admin  = (Administrateur) session.getAttribute("adminConnecter");
-		
-		if (admin != null )
-		{
-			 
-			
-			int id =   (Integer) session.getAttribute("idC");
-		Voyageur	voy2 =  voimetier.getVoyageurById(id);
-			
-		
-		
-		voy2.setLogin(voy.getLogin());
-		
-		voy2.setPassword(voy.getPassword());
-		voy2.setNom(voy.getNom());
-		voy2.setPrenom(voy.getPrenom());
-		voy2.setMail(voy.getMail());
-		voy2.setAdresse(voy.getAdresse());
-		voy2.setAge(voy.getAge());
-		voy2.setCin(voy.getCin());
-		
-			voimetier.updateVoyageur(voy2);
-			
-			
-			
-			
-			
 
-
-			List<Voyageur>   listV =voimetier.getAllVoyageur();
-				
-			 model.addAttribute("listV", listV);
-			
-	return "CompteVoyageur";
+	private String changerEtatVoyageur(int id, String etat, String message, HttpSession session,
+			RedirectAttributes flash) {
+		if (connecte(session) == null) {
+			return "redirect:/login.html";
 		}
-	else {
-		return "login";
+		Voyageur v = voimetier.getVoyageurById(id);
+		if (v != null) {
+			v.setEtat(etat);
+			voimetier.updateVoyageur(v);
+			flash.addFlashAttribute("succes", String.format(message, nomComplet(v)));
+		}
+		return "redirect:/CompteVoyageur.html";
 	}
-	}
+
 	@RequestMapping(value = "/annulerVoy")
-	public String annulerVoy ( @RequestParam("id") int id3  ,  Locale locale,HttpSession session , Model model) {	
-		Administrateur  admin  = (Administrateur) session.getAttribute("adminConnecter");
-		
-		if (admin != null )
-		{
-		
-			voimetier.deleteVoyageur(id3);
-			 List<Voyageur>   listV =  voimetier.getAllVoyageur();
-			
-			 model.addAttribute("listV", listV);
-			
-	return "CompteVoyageur";
+	public String annulerVoy(@RequestParam("id") int id, HttpSession session, RedirectAttributes flash) {
+		if (connecte(session) == null) {
+			return "redirect:/login.html";
 		}
-	else {
-		return "login";
-	}
-	}
-	
-	@RequestMapping(value = "/trajetsPublier")
-	public String trajetsPublier( Locale locale,HttpSession session , Model model) {	
-		Administrateur  admin  = (Administrateur) session.getAttribute("adminConnecter");
-		
-		if (admin != null )
-		{
-		
-			
-			 List<Trajet>   listTr =  trmetier.getAllTrajet();
-			
-			 model.addAttribute("listT", listTr);
-			
-	return "trajetsPublier";
+		Voyageur v = voimetier.getVoyageurById(id);
+		if (v != null) {
+			voimetier.deleteVoyageur(id);
+			flash.addFlashAttribute("succes", "Le compte de " + nomComplet(v) + " a été supprimé.");
 		}
-	else {
-		return "login";
+		return "redirect:/CompteVoyageur.html";
 	}
-	}
-	@RequestMapping(value = "/validerTr")
-	public String validerTr ( @RequestParam("id") int id3  ,  Locale locale,HttpSession session , Model model) {	
-		Administrateur  admin  = (Administrateur) session.getAttribute("adminConnecter");
-		
-		if (admin != null )
-		{
-		
-	Trajet te=trmetier.getTrajetById(id3);		
-	te.setEtat("accepter");
-	trmetier.updateTrajet(te);
-	
-			
-			
-			
-			 List<Trajet>   listTr =  trmetier.getAllTrajet();
-			 model.addAttribute("listT", listTr);
-			
-	return "trajetsPublier";
-		}
-	else {
-		return "login";
-	}
-	}
-	@RequestMapping(value = "/annulerTr")
-	public String annulerTr ( @RequestParam("id") int id3  ,  Locale locale,HttpSession session , Model model) {	
-		Administrateur  admin  = (Administrateur) session.getAttribute("adminConnecter");
-		
-		if (admin != null )
-		{
-		
-		Trajet trajet1 =   trmetier.getTrajetById(id3);
-			trajet1.setEtat("annuler");
-			trmetier.updateTrajet(trajet1);
-			
-			
-			 List<Trajet>   listTr =  trmetier.getAllTrajet();
-			 model.addAttribute("listT", listTr);
-			
-	return "trajetsPublier";
-		}
-	else {
-		return "login";
-	}
-	}
-	
 
-	@RequestMapping(value = "/updateadmin")
-	public String updateadmin ( @ModelAttribute Administrateur adm ,  Locale locale,HttpSession session , Model model) {	
-		Administrateur  admin  = (Administrateur) session.getAttribute("adminConnecter");
-		
-		if (admin != null )
-		{
-			
-			
-			Administrateur ad2 = adminmetier.getAdminById(admin.getId());
-			
-			
-			
-			ad2.setLogin(adm.getLogin());
-			
-			
-			ad2.setPassword(adm.getPassword());
-			
-			
-			adminmetier.updateAdmin(ad2);
-			
-			
-			
-			session.setAttribute("adminConnecter", ad2);
-			
-			
-	return "modifierProfilea";
+	@RequestMapping(value = "/modifierVoy")
+	public String modifierVoy(@RequestParam("id") int id, HttpSession session, Model model) {
+		if (connecte(session) == null) {
+			return "redirect:/login.html";
 		}
-	else {
-		return "login";
+		Voyageur v = voimetier.getVoyageurById(id);
+		if (v == null) {
+			return "redirect:/CompteVoyageur.html";
+		}
+		model.addAttribute("utilisateur", v);
+		return "modifierVoy";
 	}
+
+	@RequestMapping(value = "/updateVoy", method = RequestMethod.POST)
+	public String updateVoy(@ModelAttribute("utilisateur") Voyageur voy, BindingResult br,
+			HttpSession session, Model model, RedirectAttributes flash) {
+		if (connecte(session) == null) {
+			return "redirect:/login.html";
+		}
+		Voyageur voy2 = voimetier.getVoyageurById(voy.getId());
+		if (voy2 == null) {
+			return "redirect:/CompteVoyageur.html";
+		}
+		Map<String, String> erreurs = Formulaires.verifierUtilisateur(voy, br, false);
+		Voyageur autre = voimetier.getVoyageurByLogin(Formulaires.nettoyer(voy.getLogin()));
+		if (autre != null && autre.getId() != voy2.getId()) {
+			erreurs.put("login", "Ce login est déjà utilisé par un autre voyageur.");
+		}
+		if (!erreurs.isEmpty()) {
+			model.addAttribute("erreurs", erreurs);
+			return "modifierVoy";
+		}
+		Formulaires.copierProfil(voy, voy2);
+		voimetier.updateVoyageur(voy2);
+		flash.addFlashAttribute("succes", "Le compte de " + nomComplet(voy2) + " a été modifié.");
+		return "redirect:/CompteVoyageur.html";
 	}
+
+	// ---------- trajets publiés ----------
+
+	@RequestMapping(value = "/trajetsPublier")
+	public String trajetsPublier(HttpSession session, Model model) {
+		if (connecte(session) == null) {
+			return "redirect:/login.html";
+		}
+		model.addAttribute("listT", trmetier.getAllTrajet());
+		return "trajetsPublier";
+	}
+
+	@RequestMapping(value = "/validerTr")
+	public String validerTr(@RequestParam("id") int id, HttpSession session, RedirectAttributes flash) {
+		return changerEtatTrajet(id, "accepter", "Le trajet « %s » a été validé : il est visible par les voyageurs.",
+				session, flash);
+	}
+
+	@RequestMapping(value = "/annulerTr")
+	public String annulerTr(@RequestParam("id") int id, HttpSession session, RedirectAttributes flash) {
+		return changerEtatTrajet(id, "annuler", "Le trajet « %s » a été annulé.", session, flash);
+	}
+
+	private String changerEtatTrajet(int id, String etat, String message, HttpSession session,
+			RedirectAttributes flash) {
+		if (connecte(session) == null) {
+			return "redirect:/login.html";
+		}
+		Trajet t = trmetier.getTrajetById(id);
+		if (t != null) {
+			t.setEtat(etat);
+			trmetier.updateTrajet(t);
+			flash.addFlashAttribute("succes", String.format(message, t.getTitre()));
+		}
+		return "redirect:/trajetsPublier.html";
+	}
+
+	// ---------- profil administrateur ----------
 
 	@RequestMapping(value = "/modifierProfilea")
-	public String modifierProfilea(Locale locale,HttpSession session , Model model) {	
-		Administrateur  admin  = (Administrateur) session.getAttribute("adminConnecter");
-		
-		if (admin != null )
-		{
-		
-	return "modifierProfilea";
+	public String modifierProfilea(HttpSession session) {
+		if (connecte(session) == null) {
+			return "redirect:/login.html";
 		}
-	else {
-		return "login";
+		return "modifierProfilea";
 	}
+
+	@RequestMapping(value = "/updateadmin", method = RequestMethod.POST)
+	public String updateadmin(@ModelAttribute Administrateur adm, HttpSession session, Model model,
+			RedirectAttributes flash) {
+		Administrateur admin = connecte(session);
+		if (admin == null) {
+			return "redirect:/login.html";
+		}
+		boolean loginVide = Formulaires.vide(adm.getLogin());
+		boolean motDePasseTropCourt = !Formulaires.vide(adm.getPassword()) && adm.getPassword().length() < 6;
+		if (loginVide || motDePasseTropCourt) {
+			model.addAttribute("erreur", loginVide ? "Le login est obligatoire."
+					: "Le mot de passe doit contenir au moins 6 caractères.");
+			return "modifierProfilea";
+		}
+		Administrateur ad2 = adminmetier.getAdminById(admin.getId());
+		ad2.setLogin(adm.getLogin().trim());
+		if (!Formulaires.vide(adm.getPassword())) {
+			ad2.setPassword(adm.getPassword());
+		}
+		adminmetier.updateAdmin(ad2);
+		session.setAttribute("adminConnecter", ad2);
+		flash.addFlashAttribute("succes", "Votre profil a été mis à jour.");
+		return "redirect:/modifierProfilea.html";
 	}
-	}
-	
-
-	
-	
-
-
+}
