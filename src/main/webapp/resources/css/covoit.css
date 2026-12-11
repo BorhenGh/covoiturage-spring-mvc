@@ -32,6 +32,23 @@ h1, h2, h3, h4, h5 { font-weight: 600; }
     background-color: #16a085; border-color: #138d75;
 }
 .actions { white-space: nowrap; }
+/* cellule « personne » des listes de comptes : initiales, nom et login */
+/* les libellés .sr-only (position absolue) restent dans la zone qui défile */
+.table-responsive { position: relative; }
+/* tableaux DataTables : la bordure extérieure passe sur le cadre qui défile
+   (règle de Bootstrap 3 pour mobile, appliquée à toutes les largeurs) */
+.dataTables_wrapper .table-responsive { border: 1px solid #ddd; margin: 6px 0; }
+.dataTables_wrapper .table-responsive > table.dataTable { border: 0; margin: 0 !important; }
+.dataTables_wrapper .table-responsive > .table-bordered > thead > tr > th:first-child,
+.dataTables_wrapper .table-responsive > .table-bordered > tbody > tr > td:first-child { border-left: 0; }
+.dataTables_wrapper .table-responsive > .table-bordered > thead > tr > th:last-child,
+.dataTables_wrapper .table-responsive > .table-bordered > tbody > tr > td:last-child { border-right: 0; }
+.dataTables_wrapper .table-responsive > .table-bordered > tbody > tr:last-child > td { border-bottom: 0; }
+.cellule-personne { white-space: nowrap; }
+.trajet-par { display: block; font-weight: 400; color: #7f8c8d; }
+.cellule-personne .avatar { float: left; margin-top: 3px; }
+.cellule-personne .personne-texte { display: block; margin-left: 32px; line-height: 1.35; }
+.cellule-personne .personne-texte small { display: block; color: #7f8c8d; }
 .actions .btn, .actions form { margin: 2px 0; }
 .actions form { display: inline-block; }
 .barre-actions { margin-bottom: 20px; }
@@ -90,6 +107,10 @@ h1, h2, h3, h4, h5 { font-weight: 600; }
     line-height: 34px;
 }
 .navbar-utilisateur .btn { margin-left: 10px; }
+/* pages de connexion : logo et bouton « Accueil » sur la même ligne, même sur mobile */
+@media (max-width: 767px) {
+    .navbar-public .navbar-header { float: left; }
+}
 .btn-sombre { color: #fff; background-color: transparent; border-color: rgba(255, 255, 255, .45); }
 .btn-sombre:hover, .btn-sombre:focus { color: #fff; background-color: #34495e; }
 
@@ -160,7 +181,12 @@ h1, h2, h3, h4, h5 { font-weight: 600; }
 /* DataTables (en français, voir covoit.js) */
 .dataTables_wrapper .row { margin-bottom: 8px; }
 .dataTables_wrapper .dataTables_filter input { margin-left: 6px; }
-.dataTables_wrapper .dataTables_length select { margin: 0 4px; }
+.dataTables_wrapper .dataTables_length select { display: inline-block; width: auto; margin: 0 4px; }
+.pagination > li > a, .pagination > li > span { color: #117a65; }
+.pagination > .active > a, .pagination > .active > a:hover, .pagination > .active > a:focus,
+.pagination > .active > span, .pagination > .active > span:hover {
+    background-color: #16a085; border-color: #16a085; color: #fff;
+}
 .dataTables_wrapper .dataTables_paginate .pagination { margin: 4px 0; }
 .dataTables_wrapper .dataTables_info { padding-top: 10px; color: #7f8c8d; }
 /* flèches de tri : icônes Font Awesome au lieu des images du gabarit (absentes du dépôt) */

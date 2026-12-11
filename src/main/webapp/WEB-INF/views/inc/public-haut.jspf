@@ -24,7 +24,7 @@
     <link href="resources/css/covoit.css" rel="stylesheet">
 </head>
 <body class="${espace == 'admin' ? 'body-Login-back' : ''}">
-<div class="navbar navbar-inverse set-radius-zero covoit-navbar">
+<div class="navbar navbar-inverse set-radius-zero covoit-navbar navbar-public">
     <div class="container">
         <div class="navbar-header">
             <a class="navbar-brand covoit-brand" href="home.html"><img src="resources/img/logo-covoit.svg" alt=""> Covoiturage</a>

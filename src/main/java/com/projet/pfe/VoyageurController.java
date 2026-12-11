@@ -157,9 +157,12 @@ public class VoyageurController {
 		}
 		Reservation r = remetier.getReservationById(id);
 		if (r != null && r.getVoyageur().getId() == v.getId()) {
+			String titre = r.getTrajet().getTitre();
+			boolean refusee = "refusee".equals(r.getEtat());
 			remetier.annulerReservation(id);
-			flash.addFlashAttribute("succes", "Votre réservation pour « " + r.getTrajet().getTitre()
-					+ " » a été annulée.");
+			flash.addFlashAttribute("succes", refusee
+					? "La demande refusée pour « " + titre + " » a été retirée de votre liste."
+					: "Votre réservation pour « " + titre + " » a été annulée.");
 		}
 		return "redirect:/mesReservations.html";
 	}

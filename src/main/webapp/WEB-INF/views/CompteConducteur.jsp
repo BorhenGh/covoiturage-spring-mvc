@@ -14,7 +14,7 @@
                         <div class="etat-vide"><i class="fa fa-car"></i><p>Aucun conducteur inscrit pour le moment.</p></div>
                     </c:when>
                     <c:otherwise>
-                        <table class="table table-striped table-bordered table-hover js-datatable" data-tri-colonne="6">
+                        <table class="table table-striped table-bordered table-hover js-datatable" data-tri-colonne="5">
                             <thead>
                                 <tr>
                                     <th>Conducteur</th>
@@ -22,7 +22,6 @@
                                     <th>CIN</th>
                                     <th>Ville</th>
                                     <th>E-mail</th>
-                                    <th>Login</th>
                                     <th>Statut</th>
                                     <th class="no-sort">Actions</th>
                                 </tr>
@@ -31,22 +30,21 @@
                                 <c:forEach items="${listC}" var="u">
                                 <c:set var="nomU"><c:out value="${u.prenom} ${u.nom}" /></c:set>
                                 <tr>
-                                    <td><span class="avatar avatar-sm"><c:out value="${fn:substring(u.prenom, 0, 1)}${fn:substring(u.nom, 0, 1)}" /></span>${nomU}</td>
+                                    <td class="cellule-personne"><span class="avatar avatar-sm"><c:out value="${fn:substring(u.prenom, 0, 1)}${fn:substring(u.nom, 0, 1)}" /></span><span class="personne-texte"><strong>${nomU}</strong><small><c:out value="${u.login}" /></small></span></td>
                                     <td>${u.age}</td>
                                     <td><fmt:formatNumber value="${u.cin}" minIntegerDigits="8" groupingUsed="false" /></td>
                                     <td><c:out value="${u.ville}" /></td>
                                     <td><c:out value="${u.mail}" /></td>
-                                    <td><c:out value="${u.login}" /></td>
                                     <td><%@ include file="inc/etiquette-compte.jspf" %></td>
                                     <td class="actions">
                                         <c:if test="${u.etat != 'valider'}">
                                             <a class="btn btn-success btn-xs" href="validerCond.html?id=${u.id}"><i class="fa fa-check"></i> ${u.etat == 'desactiver' ? 'Réactiver' : 'Valider'}</a>
                                         </c:if>
-                                        <a class="btn btn-default btn-xs" href="modifierCond.html?id=${u.id}"><i class="fa fa-pencil"></i> Modifier</a>
+                                        <a class="btn btn-default btn-xs" href="modifierCond.html?id=${u.id}" title="Modifier"><i class="fa fa-pencil"></i><span class="sr-only">Modifier</span></a>
                                         <c:if test="${u.etat == 'valider'}">
-                                            <a class="btn btn-warning btn-xs" href="desactiverCond.html?id=${u.id}" data-confirm="Désactiver le compte de ${nomU} ? Il ne pourra plus se connecter et ses trajets ne seront plus proposés. Vous pourrez le réactiver." data-confirm-bouton="Désactiver" data-confirm-classe="btn-warning"><i class="fa fa-ban"></i> Désactiver</a>
+                                            <a class="btn btn-warning btn-xs" href="desactiverCond.html?id=${u.id}" data-confirm="Désactiver le compte de ${nomU} ? Il ne pourra plus se connecter et ses trajets ne seront plus proposés. Vous pourrez le réactiver." data-confirm-bouton="Désactiver" data-confirm-classe="btn-warning" title="Désactiver"><i class="fa fa-ban"></i><span class="sr-only">Désactiver</span></a>
                                         </c:if>
-                                        <a class="btn btn-danger btn-xs" href="annulerCond.html?id=${u.id}" data-confirm="Supprimer définitivement le compte de ${nomU} ? Ses trajets et les réservations associées seront aussi supprimés." data-confirm-bouton="Supprimer"><i class="fa fa-trash-o"></i> Supprimer</a>
+                                        <a class="btn btn-danger btn-xs" href="annulerCond.html?id=${u.id}" data-confirm="Supprimer définitivement le compte de ${nomU} ? Ses trajets et les réservations associées seront aussi supprimés." data-confirm-bouton="Supprimer" title="Supprimer"><i class="fa fa-trash-o"></i><span class="sr-only">Supprimer</span></a>
                                     </td>
                                 </tr>
                                 </c:forEach>

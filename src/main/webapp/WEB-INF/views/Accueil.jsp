@@ -53,13 +53,12 @@
                             <div class="table-responsive">
                                 <table class="table table-hover">
                                     <thead>
-                                        <tr><th>Trajet</th><th>Conducteur</th><th>Départ</th><th>Actions</th></tr>
+                                        <tr><th>Trajet</th><th>Départ</th><th>Actions</th></tr>
                                     </thead>
                                     <tbody>
                                         <c:forEach items="${trajetsAValider}" var="tr">
                                         <tr>
-                                            <td class="trajet-ligne"><c:out value="${tr.lieu_depart}" /> <i class="fa fa-long-arrow-right"></i> <c:out value="${tr.lieu_arrivee}" /></td>
-                                            <td><c:out value="${tr.conducteur.prenom} ${tr.conducteur.nom}" /></td>
+                                            <td class="trajet-ligne"><c:out value="${tr.lieu_depart}" /> <i class="fa fa-long-arrow-right"></i> <c:out value="${tr.lieu_arrivee}" /><small class="trajet-par">par <c:out value="${tr.conducteur.prenom} ${tr.conducteur.nom}" /></small></td>
                                             <td class="date-cellule"><fmt:formatDate value="${tr.date_depart}" pattern="dd/MM/yyyy" /></td>
                                             <td class="actions">
                                                 <a class="btn btn-success btn-xs" href="validerTr.html?id=${tr.id}&amp;retour=accueil"><i class="fa fa-check"></i> Valider</a>
